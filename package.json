@@ -1,7 +1,7 @@
 {
   "name": "x402-agent-tools",
-  "version": "0.1.0",
-  "description": "MCP server and TypeScript client for the AgentIntel, ChainPulse and DevIntel x402 APIs (pay-per-call USDC on Base).",
+  "version": "0.2.0",
+  "description": "MCP server, CLI and TypeScript client for 8 x402 API baskets (56 pay-per-call endpoints, USDC on Base): AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge and TrustPulse.",
   "type": "module",
   "license": "MIT",
   "author": "Csababoss-ai",
@@ -47,7 +47,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "start": "node dist/mcp.js",
     "prepublishOnly": "npm run build",
-    "prepare": "tsc -p tsconfig.json"
+    "prepare": "tsc -p tsconfig.json",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:live": "node scripts/smoke.mjs --live"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

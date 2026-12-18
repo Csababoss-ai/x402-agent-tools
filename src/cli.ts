@@ -7,7 +7,7 @@ const client = X402AgentToolsClient.fromEnv();
 
 function usage(): never {
   console.error(`Usage:
-  x402-agent-tools list [agentintel|chainpulse|devintel]
+  x402-agent-tools list [agentintel|chainpulse|devintel|finpulse|georeach|sciintel|mediaforge|trustpulse]
   x402-agent-tools quote <service> <path> [json-body]
   x402-agent-tools call  <service> <path> [json-body]   (pays via x402 if EVM_PRIVATE_KEY is set)`);
   process.exit(2);

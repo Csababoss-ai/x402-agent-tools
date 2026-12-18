@@ -1,12 +1,19 @@
 # x402-agent-tools
 
-MCP server, CLI and TypeScript client for three pay-per-call x402 APIs:
+MCP server, CLI and TypeScript client for **8 pay-per-call x402 API baskets (56 paid endpoints)**:
 
-- **AgentIntel**: https://agentintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/30b64495-85f1-464a-a3d5-aff9d864c6c4)). Web-to-Markdown, feeds/sitemaps, PDF text extraction, domain recon, SEO/GEO and AI-crawler readiness audits.
-- **ChainPulse**: https://chainpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/95bcd522-1c71-49cd-b767-0ff0df923c5e)). Live token snapshots, DeFi yields, token security scans, wallet profiles, trending DEX pools, token due diligence and token comparisons.
-- **DevIntel**: https://devintel-x402-api.vercel.app. npm/PyPI package health audits, OSV.dev CVE scans, GitHub repository due diligence (including OpenSSF Scorecard), passive subdomain discovery, supply-chain security reports and repository comparisons.
+1. **AgentIntel**: https://agentintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/30b64495-85f1-464a-a3d5-aff9d864c6c4)). Web-to-Markdown, feeds/sitemaps, PDF text extraction, domain recon, SEO/GEO and AI-crawler readiness audits.
+2. **ChainPulse**: https://chainpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/95bcd522-1c71-49cd-b767-0ff0df923c5e)). Live token snapshots, DeFi yields, token security scans, wallet profiles, trending DEX pools, token due diligence and token comparisons.
+3. **DevIntel**: https://devintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/2f76eb8e-59a4-4d57-b952-a3803242da92)). npm/PyPI package health audits, OSV.dev CVE scans, GitHub repository due diligence (including OpenSSF Scorecard), passive subdomain discovery, supply-chain security reports and repository comparisons.
+4. **FinPulse**: https://finpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/d24959eb-674c-4648-a2aa-35f718fcfb6c)). Live stock/ETF/crypto quotes, FX rates, SEC EDGAR company filings, World Bank macro snapshots, market movers, company briefs and multi-stock comparisons.
+5. **GeoReach**: https://georeach-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/24816427-69a0-4650-8487-c24ca04e263b)). B2B email verification, live weather and air quality, IP intelligence, country and compliance profiles, company enrichment, batch lead enrichment and city comparisons.
+6. **SciIntel**: https://sciintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/9fc812da-9027-453a-b1c4-ee8744ca4f06)). arXiv and PubMed search, DOI resolution (Crossref + OpenAlex), Wikipedia entity briefs, Hacker News pulse, multi-source literature reviews and research topic comparisons.
+7. **MediaForge**: https://mediaforge-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/dd20d26c-0933-4952-b6d5-9ca1d839fbda)). QR codes, SVG charts, OpenGraph social cards, HTML table extraction, image inspection, executive SVG dashboards and social preview audits.
+8. **TrustPulse**: https://trustpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/71e97392-0a4a-47b4-a214-21a154d340dd)). GLEIF legal entity (LEI) verification, security.txt checks, privacy/tracker audits, legal and trust page discovery, transport and email security compliance, vendor compliance dossiers and vendor comparisons.
 
-Both use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
+All 8 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
+
+Registered in the Official MCP Registry as [`io.github.Csababoss-ai/x402-agent-tools`](https://registry.modelcontextprotocol.io/v0.1/servers?search=Csababoss-ai).
 
 Contact: arnolddd@mail.grokbot.com
 
@@ -52,7 +59,77 @@ Discovery: [`/openapi.json`](https://chainpulse-x402-api.vercel.app/openapi.json
 | `devintel_stack_security_report` | `POST /v1/stack/security-report` | $0.50 | Premium supply-chain security report for 1-30 packages (OSV.dev batch + registry metadata): total CVEs, vulnerable packages, stale/abandoned warnings, 0-100 supply-chain score, risk level, prioritized remediation | `{"packages":[{"package":"express","ecosystem":"npm"},{"package":"lodash","ecosystem":"npm","version":"4.17.20"},{"package":"requests","ecosystem":"PyPI"}]}` |
 | `devintel_github_compare` | `POST /v1/github/compare` | $0.75 | Premium side-by-side comparison of 2-5 GitHub repositories: repo intel + OpenSSF Scorecard each, comparison matrix, category winners (mostPopular, mostActive, mostSecure, overallLeader) | `{"repos":["expressjs/express","fastify/fastify"]}` |
 
-Discovery: [`/openapi.json`](https://devintel-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://devintel-x402-api.vercel.app/.well-known/x402)
+Discovery: [`/openapi.json`](https://devintel-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://devintel-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/2f76eb8e-59a4-4d57-b952-a3803242da92)
+
+### FinPulse
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `finpulse_stock_quote` | `POST /v1/stock/quote` | $0.01 | Live stock/ETF/crypto quote via Yahoo Finance: price, previous close, daily change %, day and 52-week high/low, volume, average volume, period return %, recent daily OHLC bars | `{"ticker":"AAPL"}` |
+| `finpulse_fx_rates` | `POST /v1/fx/rates` | $0.01 | Live FX rates (ECB reference rates via Frankfurter, open.er-api.com fallback): base currency, date, conversion rates, converted amounts and inverse rates for target currencies | `{"base":"USD"}` |
+| `finpulse_sec_filings` | `POST /v1/sec/filings` | $0.02 | SEC EDGAR company filings: company name, CIK, SIC/industry, fiscal year end, recent filings filtered by form (10-K, 10-Q, 8-K, ...) with filing date, report date, accession number, description and direct EDGAR URLs | `{"ticker":"AAPL"}` |
+| `finpulse_macro_country` | `POST /v1/macro/country` | $0.02 | World Bank macro snapshot for a country (ISO-2 or ISO-3): latest GDP (current USD), GDP growth %, inflation (CPI %), unemployment %, population, GDP per capita, observation years and 5-year history | `{"country":"US"}` |
+| `finpulse_market_movers` | `POST /v1/market/movers` | $0.02 | Live market movers across benchmarks, mega-caps and crypto (or a custom watchlist): daily % change per ticker, top gainers, top losers, and market breadth (advancers/decliners, average change, mood) | `{"watchlist":["SPY","QQQ","DIA","IWM","NVDA","AAPL","MSFT","GOOGL","AMZN","META","TSLA","BTC-USD","ETH-USD"]}` |
+| `finpulse_company_brief` | `POST /v1/company/brief` | $0.50 | Institutional-style company brief: 1-year price analytics (return, annualized volatility, max drawdown, SMA50/200 trend), SEC EDGAR profile and latest 10-K/10-Q/8-K filings, XBRL fundamentals (revenue, net income, assets, cash, shares outstanding, margins, estimated market cap, P/S, P/E) and an executive summary | `{"ticker":"AAPL"}` |
+| `finpulse_stocks_compare` | `POST /v1/stocks/compare` | $0.75 | Side-by-side comparison of 2-5 stocks: period return, annualized volatility, max drawdown, latest price, daily change and SEC filing freshness, plus category winners (bestReturn, lowestVolatility, smallestDrawdown, overallLeader) | `{"tickers":["AAPL","MSFT","NVDA"],"range":"3mo"}` |
+
+Discovery: [`/openapi.json`](https://finpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://finpulse-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/d24959eb-674c-4648-a2aa-35f718fcfb6c)
+
+### GeoReach
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `georeach_email_verify` | `POST /v1/email/verify` | $0.01 | Email deliverability & lead-quality check: RFC syntax validation, role-based prefix detection, free vs corporate provider, disposable-domain check, live MX lookup with mail provider detection (Google Workspace, Microsoft 365, Proton, Fastmail, Zoho, Cloudflare, AWS SES), SPF & DMARC presence, 0-100 lead quality score | `{"email":"hello@vercel.com"}` |
+| `georeach_weather_forecast` | `POST /v1/weather/forecast` | $0.01 | Live weather & air quality for a city or coordinates (Open-Meteo): resolved city/country/coords/timezone, current temperature, feels-like, humidity, wind and weather condition, 1-7 day daily min/max, precipitation, UV and wind forecast, current European & US AQI, PM2.5, PM10 | `{"city":"London"}` |
+| `georeach_ip_intel` | `POST /v1/ip/intel` | $0.02 | Public IP intelligence: geolocation (country, region, city, lat/lon, timezone), ASN, ISP/org, reverse DNS hostnames, RDAP network name/handle/CIDR/registry, and cloud/hosting provider signal. Private/reserved IPs are rejected | `{"ip":"1.1.1.1"}` |
+| `georeach_country_profile` | `POST /v1/country/profile` | $0.02 | Country & compliance profile by ISO-2, ISO-3 or name: official name, region/subregion, capital, population, currencies, languages, calling code, timezones, EU/EEA/UN membership, GDPR applicability, top-level domains, borders, and next 5 public holidays | `{"country":"GB"}` |
+| `georeach_company_enrich` | `POST /v1/company/enrich` | $0.02 | B2B company enrichment from a domain: homepage metadata/OpenGraph/JSON-LD Organization schema, social profiles (X/Twitter, LinkedIn, GitHub, YouTube, Facebook, Instagram), emails found, MX mail provider, SPF/DMARC posture, RDAP registration date/age/registrar, profile completeness score | `{"domain":"vercel.com"}` |
+| `georeach_leads_enrich_batch` | `POST /v1/leads/enrich-batch` | $0.50 | Premium batch B2B lead enrichment for up to 15 leads: per-lead email deliverability, corporate vs free/disposable classification, mail stack (MX provider, SPF, DMARC), company homepage/social/registration enrichment, lead scores, breakdown, and prioritized outreach list | `{"leads":[{"email":"hello@vercel.com","domain":"vercel.com"},{"email":"press@stripe.com","domain":"stripe.com"},{"email":"support@github.com","domain":"github.com"}]}` |
+| `georeach_locations_compare` | `POST /v1/locations/compare` | $0.75 | Premium side-by-side comparison of 2-5 cities: live weather, 5-day forecast and rain risk, air quality (AQI/PM2.5), country currency/calling code/EU membership, upcoming public holidays, weather comfort scores, and category winners (bestWeather, cleanestAir, warmest, coolest, driestOutlook) | `{"cities":["London","Austin","Tokyo"]}` |
+
+Discovery: [`/openapi.json`](https://georeach-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://georeach-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/24816427-69a0-4650-8487-c24ca04e263b)
+
+### SciIntel
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `sciintel_arxiv_search` | `POST /v1/arxiv/search` | $0.01 | arXiv paper search: structured papers with arXiv ID, title, authors, published/updated dates, categories, clean abstract, PDF URL and abstract-page URL (relevance or newest first) | `{"query":"large language model agents"}` |
+| `sciintel_wiki_brief` | `POST /v1/wiki/brief` | $0.01 | Wikipedia entity brief: canonical title, description, clean extract, Wikidata ID, thumbnail URL, page URL, last modified, and related topics (with search fallback for misspellings) | `{"topic":"Artificial intelligence"}` |
+| `sciintel_doi_resolve` | `POST /v1/doi/resolve` | $0.02 | DOI resolver via Crossref + OpenAlex: title, authors, journal/venue, year, citation count, open-access status and PDF URL, abstract, topics/concepts, BibTeX and APA citation | `{"doi":"10.1038/nature14539"}` |
+| `sciintel_pubmed_search` | `POST /v1/pubmed/search` | $0.02 | PubMed biomedical literature search via NCBI E-utilities: PMIDs, titles, authors, journal, publication date, DOI, PMC ID, and PubMed URLs | `{"query":"large language model agents"}` |
+| `sciintel_hn_pulse` | `POST /v1/hn/pulse` | $0.02 | Hacker News live tech pulse: top or searched stories with title, URL, HN discussion URL, points, comment count, author, timestamp, and engagement velocity | `{"query":"large language model agents"}` |
+| `sciintel_research_literature_review` | `POST /v1/research/literature-review` | $0.50 | Premium multi-source literature review: OpenAlex most-cited foundational papers + newest arXiv preprints + Wikipedia overview + Hacker News industry discussions, deduplicated by DOI/title, with citation stats, open-access PDFs, and key themes | `{"query":"autonomous AI agents","limit":10}` |
+| `sciintel_research_compare_topics` | `POST /v1/research/compare-topics` | $0.75 | Premium side-by-side comparison of 2-5 research/tech topics: OpenAlex publication & citation volume, arXiv 30-day submission velocity, Hacker News builder buzz, momentum scores and category winners (mostCited, fastestGrowingArxiv, mostDiscussedHN, overallMomentumLeader) | `{"topics":["retrieval augmented generation","model context protocol","AI agents"]}` |
+
+Discovery: [`/openapi.json`](https://sciintel-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://sciintel-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/9fc812da-9027-453a-b1c4-ee8744ca4f06)
+
+### MediaForge
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `mediaforge_qr_generate` | `POST /v1/qr/generate` | $0.01 | QR code generator: crisp SVG + PNG data URI, QR version, module count, size and colors for any text or URL (up to 2000 chars) | `{"text":"https://rolenod.com"}` |
+| `mediaforge_chart_svg` | `POST /v1/chart/svg` | $0.01 | Deterministic SVG chart renderer (bar, line, donut) with axes, gridlines, value labels and legend; returns SVG, data URI and summary stats (min, max, mean, median, sum, trend %) | `{"title":"Q4 Revenue"}` |
+| `mediaforge_og_card` | `POST /v1/og/card` | $0.02 | 1200x630 OpenGraph / Twitter social share card as clean SVG + data URI, with title, subtitle, badge, brand and dark/light/gradient themes | `{"title":"Q4 Revenue"}` |
+| `mediaforge_web_tables` | `POST /v1/web/tables` | $0.02 | SSRF-safe HTML table extractor: parses <table> elements from any URL into {headers, rows, rowCount, csv} JSON plus ready-to-use CSV strings | `{"url":"https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)"}` |
+| `mediaforge_image_inspect` | `POST /v1/image/inspect` | $0.02 | SSRF-safe remote image inspector (max 5 MB): detects format from magic bytes (PNG, JPEG, GIF, WebP, SVG, BMP, AVIF), exact width x height, aspect ratio, file size, content-type, cache headers and SHA-256 | `{"imageUrl":"https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"}` |
+| `mediaforge_report_dashboard_svg` | `POST /v1/report/dashboard-svg` | $0.50 | Premium executive dashboard: KPI cards plus up to 4 synchronized SVG charts composed into one 1200x800 SVG + data URI, with structured metrics rollup | `{"title":"Executive Dashboard — Q4 Overview","kpis":[{"label":"Revenue","value":"$1.24M","delta":"+12.4%"},{"label":"Active users","value":"48,210","delta":"+5.1%"}],"charts":[{"type":"bar","title":"Revenue by Quarter","labels":["Q1","Q2","Q3","Q4"],"values":[120,185,160,240]}],"theme":"dark"}` |
+| `mediaforge_brand_og_audit` | `POST /v1/brand/og-audit` | $0.75 | Premium social preview audit of 2-5 URLs: OpenGraph/Twitter metadata, live og:image fetch with real dimensions/size/status, 0-100 visual social readiness score, ranked fixes and category winners | `{"urls":["https://vercel.com","https://stripe.com"]}` |
+
+Discovery: [`/openapi.json`](https://mediaforge-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://mediaforge-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/dd20d26c-0933-4952-b6d5-9ca1d839fbda)
+
+### TrustPulse
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `trustpulse_entity_lei` | `POST /v1/entity/lei` | $0.01 | GLEIF legal entity (LEI) verification: 20-character LEI code, legal name, entity status (ACTIVE/INACTIVE), registration status, jurisdiction, headquarters country/city, registration authority, initial registration and next renewal dates, ranked matches | `{"company":"Stripe"}` |
+| `trustpulse_site_security_txt` | `POST /v1/site/security-txt` | $0.01 | RFC 9116 security.txt check: fetches /.well-known/security.txt and /security.txt, parses Contact, Expires (and whether expired), Encryption, Acknowledgments, Policy, Canonical, Hiring, and returns an RFC 9116 compliance score (0-100) | `{"domain":"stripe.com"}` |
+| `trustpulse_site_trackers` | `POST /v1/site/trackers` | $0.02 | Privacy & tracker footprint audit (SSRF-safe homepage fetch): detects analytics, ad-tech, session-replay, chat/CRM and consent-management platforms (Google Analytics/GTM, Meta Pixel, TikTok, LinkedIn Insight, Segment, PostHog, Mixpanel, Hotjar, FullStory, Intercom, HubSpot, OneTrust, Cookiebot, ...), third-party hosts, Set-Cookie flags (Secure, HttpOnly, SameSite), tracker footprint and privacy scores (0-100) | `{"domain":"stripe.com","url":"https://stripe.com"}` |
+| `trustpulse_site_legal_pages` | `POST /v1/site/legal-pages` | $0.02 | Legal & trust page discovery: finds live privacy policy, terms, DPA, trust/security and cookie pages via homepage footer links and common paths, checks HTTP status, detects GDPR/CCPA/SOC 2/ISO 27001/DPO/subprocessor signals, legal-transparency score (0-100) | `{"domain":"stripe.com"}` |
+| `trustpulse_site_compliance_headers` | `POST /v1/site/compliance-headers` | $0.02 | Transport & email security compliance: HTTPS redirect, HSTS (max-age, includeSubDomains, preload), CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, DNS CAA, DNSSEC, MX, SPF and DMARC (with DNS-over-HTTPS fallback), 0-100 compliance score and grade A+ to F | `{"domain":"stripe.com"}` |
+| `trustpulse_vendor_compliance_dossier` | `POST /v1/vendor/compliance-dossier` | $0.50 | Full B2B procurement compliance dossier: GLEIF LEI verification + RFC 9116 security.txt + legal/trust pages + tracker/cookie audit + transport/email security in parallel, synthesized into an overall vendor trust score (0-100), risk tier (low/medium/high), passing controls and compliance gaps | `{"domain":"stripe.com","company":"Stripe"}` |
+| `trustpulse_vendors_compare` | `POST /v1/vendors/compare` | $0.75 | Side-by-side vendor compliance comparison of 2-5 vendors: compliance dossier per vendor, comparison matrix, ranking, and category winners (mostCompliant, fewestTrackers, strongestHeaders, overallTrustLeader) | `{"vendors":[{"domain":"stripe.com","company":"Stripe"},{"domain":"vercel.com","company":"Vercel"}]}` |
+
+Discovery: [`/openapi.json`](https://trustpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://trustpulse-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/71e97392-0a4a-47b4-a214-21a154d340dd)
 
 ## MCP server
 
@@ -84,7 +161,7 @@ cd x402-agent-tools && npm install && npm run build
 Tools exposed:
 
 - `x402_list_endpoints`: lists every endpoint, price and example input. Free, no network call.
-- One tool per endpoint (21 total, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
+- One tool per endpoint (56 total across the 8 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
 
 Environment variables:
 

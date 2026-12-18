@@ -1,5 +1,5 @@
 // Generated from the live /.well-known/x402 and /openapi.json of each service (2026-12-18).
-export type ServiceId = "agentintel" | "chainpulse" | "devintel";
+export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse";
 
 export interface EndpointDef {
   service: ServiceId;
@@ -29,7 +29,37 @@ export const SERVICES: Record<ServiceId, { name: string; baseUrl: string; summar
     name: "DevIntel",
     baseUrl: "https://devintel-x402-api.vercel.app",
     summary: "npm/PyPI package health audits, OSV.dev CVE scans, GitHub repository due diligence, passive subdomain discovery, supply-chain security reports and repository comparisons.",
-    x402scan: "",
+    x402scan: "https://www.x402scan.com/server/2f76eb8e-59a4-4d57-b952-a3803242da92",
+  },
+  finpulse: {
+    name: "FinPulse",
+    baseUrl: "https://finpulse-x402-api.vercel.app",
+    summary: "Live stock/ETF/crypto quotes, FX rates, SEC EDGAR filings, World Bank macro indicators, market movers, company briefs and multi-stock comparisons.",
+    x402scan: "https://www.x402scan.com/server/d24959eb-674c-4648-a2aa-35f718fcfb6c",
+  },
+  georeach: {
+    name: "GeoReach",
+    baseUrl: "https://georeach-x402-api.vercel.app",
+    summary: "B2B email verification, live weather and air quality, IP/ASN intelligence, country and compliance profiles, company enrichment, batch lead enrichment and city comparisons.",
+    x402scan: "https://www.x402scan.com/server/24816427-69a0-4650-8487-c24ca04e263b",
+  },
+  sciintel: {
+    name: "SciIntel",
+    baseUrl: "https://sciintel-x402-api.vercel.app",
+    summary: "arXiv and PubMed search, Crossref/OpenAlex DOI resolution, Wikipedia entity briefs, Hacker News pulse, multi-source literature reviews and research topic comparisons.",
+    x402scan: "https://www.x402scan.com/server/9fc812da-9027-453a-b1c4-ee8744ca4f06",
+  },
+  mediaforge: {
+    name: "MediaForge",
+    baseUrl: "https://mediaforge-x402-api.vercel.app",
+    summary: "QR codes, SVG charts, OpenGraph social cards, HTML table extraction, image inspection, executive SVG dashboards and social preview audits.",
+    x402scan: "https://www.x402scan.com/server/dd20d26c-0933-4952-b6d5-9ca1d839fbda",
+  },
+  trustpulse: {
+    name: "TrustPulse",
+    baseUrl: "https://trustpulse-x402-api.vercel.app",
+    summary: "GLEIF legal entity (LEI) verification, security.txt checks, privacy/tracker audits, legal and trust page discovery, transport and email security compliance, vendor compliance dossiers and comparisons.",
+    x402scan: "https://www.x402scan.com/server/71e97392-0a4a-47b4-a214-21a154d340dd",
   },
 };
 
@@ -729,6 +759,1171 @@ export const ENDPOINTS: EndpointDef[] = [
       "repos": [
         "expressjs/express",
         "fastify/fastify"
+      ]
+    }
+  },
+  {
+    "service": "finpulse",
+    "baseUrl": "https://finpulse-x402-api.vercel.app",
+    "path": "/v1/stock/quote",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Live stock/ETF/crypto quote via Yahoo Finance: price, previous close, daily change %, day and 52-week high/low, volume, average volume, period return %, recent daily OHLC bars",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "default": "AAPL",
+          "description": "Ticker symbol, e.g. AAPL, SPY, BTC-USD, BRK-B"
+        },
+        "range": {
+          "type": "string",
+          "enum": [
+            "1d",
+            "5d",
+            "1mo",
+            "3mo",
+            "1y"
+          ],
+          "default": "1mo"
+        }
+      }
+    },
+    "example": {
+      "ticker": "AAPL"
+    }
+  },
+  {
+    "service": "finpulse",
+    "baseUrl": "https://finpulse-x402-api.vercel.app",
+    "path": "/v1/fx/rates",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Live FX rates (ECB reference rates via Frankfurter, open.er-api.com fallback): base currency, date, conversion rates, converted amounts and inverse rates for target currencies",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "string",
+          "default": "USD",
+          "description": "3-letter ISO currency code"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "EUR",
+            "GBP",
+            "JPY",
+            "CHF",
+            "CAD",
+            "RON",
+            "HUF"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "default": 1
+        }
+      }
+    },
+    "example": {
+      "base": "USD"
+    }
+  },
+  {
+    "service": "finpulse",
+    "baseUrl": "https://finpulse-x402-api.vercel.app",
+    "path": "/v1/sec/filings",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "SEC EDGAR company filings: company name, CIK, SIC/industry, fiscal year end, recent filings filtered by form (10-K, 10-Q, 8-K, ...) with filing date, report date, accession number, description and direct EDGAR URLs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "default": "AAPL"
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "10-K",
+            "10-Q",
+            "8-K"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 10
+        }
+      }
+    },
+    "example": {
+      "ticker": "AAPL"
+    }
+  },
+  {
+    "service": "finpulse",
+    "baseUrl": "https://finpulse-x402-api.vercel.app",
+    "path": "/v1/macro/country",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "World Bank macro snapshot for a country (ISO-2 or ISO-3): latest GDP (current USD), GDP growth %, inflation (CPI %), unemployment %, population, GDP per capita, observation years and 5-year history",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string",
+          "default": "US",
+          "description": "ISO-2 or ISO-3 country code"
+        }
+      }
+    },
+    "example": {
+      "country": "US"
+    }
+  },
+  {
+    "service": "finpulse",
+    "baseUrl": "https://finpulse-x402-api.vercel.app",
+    "path": "/v1/market/movers",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Live market movers across benchmarks, mega-caps and crypto (or a custom watchlist): daily % change per ticker, top gainers, top losers, and market breadth (advancers/decliners, average change, mood)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "watchlist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 25,
+          "default": [
+            "SPY",
+            "QQQ",
+            "DIA",
+            "IWM",
+            "NVDA",
+            "AAPL",
+            "MSFT",
+            "GOOGL",
+            "AMZN",
+            "META",
+            "TSLA",
+            "BTC-USD",
+            "ETH-USD"
+          ]
+        }
+      }
+    },
+    "example": {
+      "watchlist": [
+        "SPY",
+        "QQQ",
+        "DIA",
+        "IWM",
+        "NVDA",
+        "AAPL",
+        "MSFT",
+        "GOOGL",
+        "AMZN",
+        "META",
+        "TSLA",
+        "BTC-USD",
+        "ETH-USD"
+      ]
+    }
+  },
+  {
+    "service": "finpulse",
+    "baseUrl": "https://finpulse-x402-api.vercel.app",
+    "path": "/v1/company/brief",
+    "method": "POST",
+    "priceUsd": 0.5,
+    "description": "Institutional-style company brief: 1-year price analytics (return, annualized volatility, max drawdown, SMA50/200 trend), SEC EDGAR profile and latest 10-K/10-Q/8-K filings, XBRL fundamentals (revenue, net income, assets, cash, shares outstanding, margins, estimated market cap, P/S, P/E) and an executive summary",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "default": "AAPL"
+        }
+      }
+    },
+    "example": {
+      "ticker": "AAPL"
+    }
+  },
+  {
+    "service": "finpulse",
+    "baseUrl": "https://finpulse-x402-api.vercel.app",
+    "path": "/v1/stocks/compare",
+    "method": "POST",
+    "priceUsd": 0.75,
+    "description": "Side-by-side comparison of 2-5 stocks: period return, annualized volatility, max drawdown, latest price, daily change and SEC filing freshness, plus category winners (bestReturn, lowestVolatility, smallestDrawdown, overallLeader)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tickers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "AAPL",
+            "MSFT",
+            "NVDA"
+          ]
+        },
+        "range": {
+          "type": "string",
+          "enum": [
+            "1mo",
+            "3mo",
+            "6mo",
+            "1y"
+          ],
+          "default": "3mo"
+        }
+      }
+    },
+    "example": {
+      "tickers": [
+        "AAPL",
+        "MSFT",
+        "NVDA"
+      ],
+      "range": "3mo"
+    }
+  },
+  {
+    "service": "georeach",
+    "baseUrl": "https://georeach-x402-api.vercel.app",
+    "path": "/v1/email/verify",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Email deliverability & lead-quality check: RFC syntax validation, role-based prefix detection, free vs corporate provider, disposable-domain check, live MX lookup with mail provider detection (Google Workspace, Microsoft 365, Proton, Fastmail, Zoho, Cloudflare, AWS SES), SPF & DMARC presence, 0-100 lead quality score",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "default": "hello@vercel.com",
+          "description": "Email address to verify (DNS- and rule-based; no SMTP probe)"
+        }
+      }
+    },
+    "example": {
+      "email": "hello@vercel.com"
+    }
+  },
+  {
+    "service": "georeach",
+    "baseUrl": "https://georeach-x402-api.vercel.app",
+    "path": "/v1/weather/forecast",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Live weather & air quality for a city or coordinates (Open-Meteo): resolved city/country/coords/timezone, current temperature, feels-like, humidity, wind and weather condition, 1-7 day daily min/max, precipitation, UV and wind forecast, current European & US AQI, PM2.5, PM10",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "default": "London"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Used when no city is given"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7,
+          "default": 5
+        }
+      }
+    },
+    "example": {
+      "city": "London"
+    }
+  },
+  {
+    "service": "georeach",
+    "baseUrl": "https://georeach-x402-api.vercel.app",
+    "path": "/v1/ip/intel",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Public IP intelligence: geolocation (country, region, city, lat/lon, timezone), ASN, ISP/org, reverse DNS hostnames, RDAP network name/handle/CIDR/registry, and cloud/hosting provider signal. Private/reserved IPs are rejected",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "default": "1.1.1.1",
+          "description": "Public IPv4 or IPv6 address"
+        }
+      }
+    },
+    "example": {
+      "ip": "1.1.1.1"
+    }
+  },
+  {
+    "service": "georeach",
+    "baseUrl": "https://georeach-x402-api.vercel.app",
+    "path": "/v1/country/profile",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Country & compliance profile by ISO-2, ISO-3 or name: official name, region/subregion, capital, population, currencies, languages, calling code, timezones, EU/EEA/UN membership, GDPR applicability, top-level domains, borders, and next 5 public holidays",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string",
+          "default": "GB",
+          "description": "ISO-2, ISO-3 code or country name"
+        }
+      }
+    },
+    "example": {
+      "country": "GB"
+    }
+  },
+  {
+    "service": "georeach",
+    "baseUrl": "https://georeach-x402-api.vercel.app",
+    "path": "/v1/company/enrich",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "B2B company enrichment from a domain: homepage metadata/OpenGraph/JSON-LD Organization schema, social profiles (X/Twitter, LinkedIn, GitHub, YouTube, Facebook, Instagram), emails found, MX mail provider, SPF/DMARC posture, RDAP registration date/age/registrar, profile completeness score",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "vercel.com",
+          "description": "Company domain or URL"
+        }
+      }
+    },
+    "example": {
+      "domain": "vercel.com"
+    }
+  },
+  {
+    "service": "georeach",
+    "baseUrl": "https://georeach-x402-api.vercel.app",
+    "path": "/v1/leads/enrich-batch",
+    "method": "POST",
+    "priceUsd": 0.5,
+    "description": "Premium batch B2B lead enrichment for up to 15 leads: per-lead email deliverability, corporate vs free/disposable classification, mail stack (MX provider, SPF, DMARC), company homepage/social/registration enrichment, lead scores, breakdown, and prioritized outreach list",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "leads": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 15,
+          "description": "Defaults to 3 sample corporate leads",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "domain": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "example": {
+      "leads": [
+        {
+          "email": "hello@vercel.com",
+          "domain": "vercel.com"
+        },
+        {
+          "email": "press@stripe.com",
+          "domain": "stripe.com"
+        },
+        {
+          "email": "support@github.com",
+          "domain": "github.com"
+        }
+      ]
+    }
+  },
+  {
+    "service": "georeach",
+    "baseUrl": "https://georeach-x402-api.vercel.app",
+    "path": "/v1/locations/compare",
+    "method": "POST",
+    "priceUsd": 0.75,
+    "description": "Premium side-by-side comparison of 2-5 cities: live weather, 5-day forecast and rain risk, air quality (AQI/PM2.5), country currency/calling code/EU membership, upcoming public holidays, weather comfort scores, and category winners (bestWeather, cleanestAir, warmest, coolest, driestOutlook)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cities": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "London",
+            "Austin",
+            "Tokyo"
+          ]
+        }
+      }
+    },
+    "example": {
+      "cities": [
+        "London",
+        "Austin",
+        "Tokyo"
+      ]
+    }
+  },
+  {
+    "service": "sciintel",
+    "baseUrl": "https://sciintel-x402-api.vercel.app",
+    "path": "/v1/arxiv/search",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "arXiv paper search: structured papers with arXiv ID, title, authors, published/updated dates, categories, clean abstract, PDF URL and abstract-page URL (relevance or newest first)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "default": "large language model agents"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25,
+          "default": 10
+        },
+        "sortBy": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "submittedDate"
+          ],
+          "default": "relevance"
+        }
+      }
+    },
+    "example": {
+      "query": "large language model agents"
+    }
+  },
+  {
+    "service": "sciintel",
+    "baseUrl": "https://sciintel-x402-api.vercel.app",
+    "path": "/v1/wiki/brief",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Wikipedia entity brief: canonical title, description, clean extract, Wikidata ID, thumbnail URL, page URL, last modified, and related topics (with search fallback for misspellings)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "default": "Artificial intelligence"
+        },
+        "lang": {
+          "type": "string",
+          "default": "en",
+          "description": "Wikipedia language code"
+        }
+      }
+    },
+    "example": {
+      "topic": "Artificial intelligence"
+    }
+  },
+  {
+    "service": "sciintel",
+    "baseUrl": "https://sciintel-x402-api.vercel.app",
+    "path": "/v1/doi/resolve",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "DOI resolver via Crossref + OpenAlex: title, authors, journal/venue, year, citation count, open-access status and PDF URL, abstract, topics/concepts, BibTeX and APA citation",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "doi": {
+          "type": "string",
+          "default": "10.1038/nature14539",
+          "description": "DOI, doi.org URL, or doi: prefix"
+        }
+      }
+    },
+    "example": {
+      "doi": "10.1038/nature14539"
+    }
+  },
+  {
+    "service": "sciintel",
+    "baseUrl": "https://sciintel-x402-api.vercel.app",
+    "path": "/v1/pubmed/search",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "PubMed biomedical literature search via NCBI E-utilities: PMIDs, titles, authors, journal, publication date, DOI, PMC ID, and PubMed URLs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "default": "CRISPR gene editing"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10
+        }
+      }
+    },
+    "example": {
+      "query": "large language model agents"
+    }
+  },
+  {
+    "service": "sciintel",
+    "baseUrl": "https://sciintel-x402-api.vercel.app",
+    "path": "/v1/hn/pulse",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Hacker News live tech pulse: top or searched stories with title, URL, HN discussion URL, points, comment count, author, timestamp, and engagement velocity",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "default": "AI agents"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "top",
+            "search"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "default": 15
+        }
+      }
+    },
+    "example": {
+      "query": "large language model agents"
+    }
+  },
+  {
+    "service": "sciintel",
+    "baseUrl": "https://sciintel-x402-api.vercel.app",
+    "path": "/v1/research/literature-review",
+    "method": "POST",
+    "priceUsd": 0.5,
+    "description": "Premium multi-source literature review: OpenAlex most-cited foundational papers + newest arXiv preprints + Wikipedia overview + Hacker News industry discussions, deduplicated by DOI/title, with citation stats, open-access PDFs, and key themes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "default": "autonomous AI agents"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 20,
+          "default": 10
+        }
+      }
+    },
+    "example": {
+      "query": "autonomous AI agents",
+      "limit": 10
+    }
+  },
+  {
+    "service": "sciintel",
+    "baseUrl": "https://sciintel-x402-api.vercel.app",
+    "path": "/v1/research/compare-topics",
+    "method": "POST",
+    "priceUsd": 0.75,
+    "description": "Premium side-by-side comparison of 2-5 research/tech topics: OpenAlex publication & citation volume, arXiv 30-day submission velocity, Hacker News builder buzz, momentum scores and category winners (mostCited, fastestGrowingArxiv, mostDiscussedHN, overallMomentumLeader)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "topics": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "example": {
+      "topics": [
+        "retrieval augmented generation",
+        "model context protocol",
+        "AI agents"
+      ]
+    }
+  },
+  {
+    "service": "mediaforge",
+    "baseUrl": "https://mediaforge-x402-api.vercel.app",
+    "path": "/v1/qr/generate",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "QR code generator: crisp SVG + PNG data URI, QR version, module count, size and colors for any text or URL (up to 2000 chars)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "default": "https://rolenod.com"
+        },
+        "size": {
+          "type": "integer",
+          "default": 256,
+          "minimum": 64,
+          "maximum": 2048
+        },
+        "darkColor": {
+          "type": "string",
+          "default": "#000000"
+        },
+        "lightColor": {
+          "type": "string",
+          "default": "#ffffff"
+        },
+        "errorCorrection": {
+          "type": "string",
+          "enum": [
+            "L",
+            "M",
+            "Q",
+            "H"
+          ],
+          "default": "M"
+        }
+      }
+    },
+    "example": {
+      "text": "https://rolenod.com"
+    }
+  },
+  {
+    "service": "mediaforge",
+    "baseUrl": "https://mediaforge-x402-api.vercel.app",
+    "path": "/v1/chart/svg",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Deterministic SVG chart renderer (bar, line, donut) with axes, gridlines, value labels and legend; returns SVG, data URI and summary stats (min, max, mean, median, sum, trend %)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "bar",
+            "line",
+            "donut"
+          ],
+          "default": "bar"
+        },
+        "title": {
+          "type": "string",
+          "default": "Q4 Revenue"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Defaults to sample Q1-Q4 values"
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "dark",
+            "light"
+          ],
+          "default": "dark"
+        },
+        "width": {
+          "type": "integer",
+          "default": 800
+        },
+        "height": {
+          "type": "integer",
+          "default": 450
+        }
+      }
+    },
+    "example": {
+      "title": "Q4 Revenue"
+    }
+  },
+  {
+    "service": "mediaforge",
+    "baseUrl": "https://mediaforge-x402-api.vercel.app",
+    "path": "/v1/og/card",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "1200x630 OpenGraph / Twitter social share card as clean SVG + data URI, with title, subtitle, badge, brand and dark/light/gradient themes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "default": "Q4 Revenue"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "badge": {
+          "type": "string",
+          "default": "MediaForge"
+        },
+        "brand": {
+          "type": "string",
+          "default": "rolenod.com"
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "dark",
+            "light",
+            "gradient"
+          ],
+          "default": "dark"
+        }
+      }
+    },
+    "example": {
+      "title": "Q4 Revenue"
+    }
+  },
+  {
+    "service": "mediaforge",
+    "baseUrl": "https://mediaforge-x402-api.vercel.app",
+    "path": "/v1/web/tables",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "SSRF-safe HTML table extractor: parses <table> elements from any URL into {headers, rows, rowCount, csv} JSON plus ready-to-use CSV strings",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "default": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)"
+        },
+        "maxTables": {
+          "type": "integer",
+          "default": 5,
+          "maximum": 20
+        },
+        "maxRows": {
+          "type": "integer",
+          "default": 50,
+          "maximum": 500
+        }
+      }
+    },
+    "example": {
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)"
+    }
+  },
+  {
+    "service": "mediaforge",
+    "baseUrl": "https://mediaforge-x402-api.vercel.app",
+    "path": "/v1/image/inspect",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "SSRF-safe remote image inspector (max 5 MB): detects format from magic bytes (PNG, JPEG, GIF, WebP, SVG, BMP, AVIF), exact width x height, aspect ratio, file size, content-type, cache headers and SHA-256",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "imageUrl": {
+          "type": "string",
+          "default": "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+        }
+      }
+    },
+    "example": {
+      "imageUrl": "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+    }
+  },
+  {
+    "service": "mediaforge",
+    "baseUrl": "https://mediaforge-x402-api.vercel.app",
+    "path": "/v1/report/dashboard-svg",
+    "method": "POST",
+    "priceUsd": 0.5,
+    "description": "Premium executive dashboard: KPI cards plus up to 4 synchronized SVG charts composed into one 1200x800 SVG + data URI, with structured metrics rollup",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "kpis": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "delta": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "charts": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "line",
+                  "donut"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "dark",
+            "light"
+          ],
+          "default": "dark"
+        }
+      }
+    },
+    "example": {
+      "title": "Executive Dashboard — Q4 Overview",
+      "kpis": [
+        {
+          "label": "Revenue",
+          "value": "$1.24M",
+          "delta": "+12.4%"
+        },
+        {
+          "label": "Active users",
+          "value": "48,210",
+          "delta": "+5.1%"
+        }
+      ],
+      "charts": [
+        {
+          "type": "bar",
+          "title": "Revenue by Quarter",
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "values": [
+            120,
+            185,
+            160,
+            240
+          ]
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "service": "mediaforge",
+    "baseUrl": "https://mediaforge-x402-api.vercel.app",
+    "path": "/v1/brand/og-audit",
+    "method": "POST",
+    "priceUsd": 0.75,
+    "description": "Premium social preview audit of 2-5 URLs: OpenGraph/Twitter metadata, live og:image fetch with real dimensions/size/status, 0-100 visual social readiness score, ranked fixes and category winners",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "urls": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          },
+          "description": "Defaults to [\"https://vercel.com\",\"https://stripe.com\"]"
+        }
+      }
+    },
+    "example": {
+      "urls": [
+        "https://vercel.com",
+        "https://stripe.com"
+      ]
+    }
+  },
+  {
+    "service": "trustpulse",
+    "baseUrl": "https://trustpulse-x402-api.vercel.app",
+    "path": "/v1/entity/lei",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "GLEIF legal entity (LEI) verification: 20-character LEI code, legal name, entity status (ACTIVE/INACTIVE), registration status, jurisdiction, headquarters country/city, registration authority, initial registration and next renewal dates, ranked matches",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "company": {
+          "type": "string",
+          "default": "Stripe",
+          "description": "Company / legal name to search in the GLEIF Global LEI Index"
+        },
+        "lei": {
+          "type": "string",
+          "description": "Optional 20-character LEI for exact lookup (takes precedence over company)"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    },
+    "example": {
+      "company": "Stripe"
+    }
+  },
+  {
+    "service": "trustpulse",
+    "baseUrl": "https://trustpulse-x402-api.vercel.app",
+    "path": "/v1/site/security-txt",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "RFC 9116 security.txt check: fetches /.well-known/security.txt and /security.txt, parses Contact, Expires (and whether expired), Encryption, Acknowledgments, Policy, Canonical, Hiring, and returns an RFC 9116 compliance score (0-100)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "stripe.com"
+        }
+      }
+    },
+    "example": {
+      "domain": "stripe.com"
+    }
+  },
+  {
+    "service": "trustpulse",
+    "baseUrl": "https://trustpulse-x402-api.vercel.app",
+    "path": "/v1/site/trackers",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Privacy & tracker footprint audit (SSRF-safe homepage fetch): detects analytics, ad-tech, session-replay, chat/CRM and consent-management platforms (Google Analytics/GTM, Meta Pixel, TikTok, LinkedIn Insight, Segment, PostHog, Mixpanel, Hotjar, FullStory, Intercom, HubSpot, OneTrust, Cookiebot, ...), third-party hosts, Set-Cookie flags (Secure, HttpOnly, SameSite), tracker footprint and privacy scores (0-100)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "default": "https://stripe.com"
+        },
+        "domain": {
+          "type": "string"
+        }
+      }
+    },
+    "example": {
+      "domain": "stripe.com",
+      "url": "https://stripe.com"
+    }
+  },
+  {
+    "service": "trustpulse",
+    "baseUrl": "https://trustpulse-x402-api.vercel.app",
+    "path": "/v1/site/legal-pages",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Legal & trust page discovery: finds live privacy policy, terms, DPA, trust/security and cookie pages via homepage footer links and common paths, checks HTTP status, detects GDPR/CCPA/SOC 2/ISO 27001/DPO/subprocessor signals, legal-transparency score (0-100)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "stripe.com"
+        }
+      }
+    },
+    "example": {
+      "domain": "stripe.com"
+    }
+  },
+  {
+    "service": "trustpulse",
+    "baseUrl": "https://trustpulse-x402-api.vercel.app",
+    "path": "/v1/site/compliance-headers",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Transport & email security compliance: HTTPS redirect, HSTS (max-age, includeSubDomains, preload), CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, DNS CAA, DNSSEC, MX, SPF and DMARC (with DNS-over-HTTPS fallback), 0-100 compliance score and grade A+ to F",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "stripe.com"
+        }
+      }
+    },
+    "example": {
+      "domain": "stripe.com"
+    }
+  },
+  {
+    "service": "trustpulse",
+    "baseUrl": "https://trustpulse-x402-api.vercel.app",
+    "path": "/v1/vendor/compliance-dossier",
+    "method": "POST",
+    "priceUsd": 0.5,
+    "description": "Full B2B procurement compliance dossier: GLEIF LEI verification + RFC 9116 security.txt + legal/trust pages + tracker/cookie audit + transport/email security in parallel, synthesized into an overall vendor trust score (0-100), risk tier (low/medium/high), passing controls and compliance gaps",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "stripe.com"
+        },
+        "company": {
+          "type": "string",
+          "default": "Stripe"
+        }
+      }
+    },
+    "example": {
+      "domain": "stripe.com",
+      "company": "Stripe"
+    }
+  },
+  {
+    "service": "trustpulse",
+    "baseUrl": "https://trustpulse-x402-api.vercel.app",
+    "path": "/v1/vendors/compare",
+    "method": "POST",
+    "priceUsd": 0.75,
+    "description": "Side-by-side vendor compliance comparison of 2-5 vendors: compliance dossier per vendor, comparison matrix, ranking, and category winners (mostCompliant, fewestTrackers, strongestHeaders, overallTrustLeader)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "vendors": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "domain": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ]
+          },
+          "default": [
+            {
+              "domain": "stripe.com",
+              "company": "Stripe"
+            },
+            {
+              "domain": "vercel.com",
+              "company": "Vercel"
+            }
+          ]
+        }
+      }
+    },
+    "example": {
+      "vendors": [
+        {
+          "domain": "stripe.com",
+          "company": "Stripe"
+        },
+        {
+          "domain": "vercel.com",
+          "company": "Vercel"
+        }
       ]
     }
   }
