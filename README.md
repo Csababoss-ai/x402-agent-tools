@@ -1,5 +1,7 @@
 # x402-agent-tools
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/Csababoss-ai/x402-agent-tools/badge)](https://glama.ai/mcp/servers/Csababoss-ai/x402-agent-tools)
+
 > **Browse all 10 APIs, interactive docs, free x402 tools, and live status at [rolenod.com](https://rolenod.com)** · machine-readable index for AI agents: [rolenod.com/llms.txt](https://rolenod.com/llms.txt)
 
 MCP server, CLI and TypeScript client for **10 pay-per-call x402 API baskets (70 paid endpoints)**. It exposes **71 MCP tools**: one tool per paid endpoint plus the free `x402_list_endpoints` discovery tool. Payments are **USDC on Base**, with no API keys or accounts.
