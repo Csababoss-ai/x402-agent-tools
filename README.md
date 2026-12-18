@@ -210,9 +210,9 @@ Use a dedicated wallet with a small USDC balance. The key is read from the envir
 ## CLI
 
 ```bash
-npx x402-agent-tools list                       # all endpoints with prices
-npx x402-agent-tools quote agentintel /v1/web/markdown '{"url":"https://example.com"}'
-EVM_PRIVATE_KEY=0x... npx x402-agent-tools call chainpulse /v1/token/security '{"chain":"base","symbol":"USDC"}'
+npx -y github:Csababoss-ai/x402-agent-tools list                       # all endpoints with prices
+npx -y github:Csababoss-ai/x402-agent-tools quote agentintel /v1/web/markdown '{"url":"https://example.com"}'
+EVM_PRIVATE_KEY=0x... npx -y github:Csababoss-ai/x402-agent-tools call chainpulse /v1/token/security '{"chain":"base","symbol":"USDC"}'
 ```
 
 If the JSON body is omitted, the endpoint's example body is used.
