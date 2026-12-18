@@ -1,5 +1,5 @@
 // Generated from the live /.well-known/x402 and /openapi.json of each service (2026-12-18).
-export type ServiceId = "agentintel" | "chainpulse";
+export type ServiceId = "agentintel" | "chainpulse" | "devintel";
 
 export interface EndpointDef {
   service: ServiceId;
@@ -24,6 +24,12 @@ export const SERVICES: Record<ServiceId, { name: string; baseUrl: string; summar
     baseUrl: "https://chainpulse-x402-api.vercel.app",
     summary: "Live token snapshots, DeFi yields, token security scans, wallet profiles, trending DEX pools, token due diligence and comparisons.",
     x402scan: "https://www.x402scan.com/server/95bcd522-1c71-49cd-b767-0ff0df923c5e",
+  },
+  devintel: {
+    name: "DevIntel",
+    baseUrl: "https://devintel-x402-api.vercel.app",
+    summary: "npm/PyPI package health audits, OSV.dev CVE scans, GitHub repository due diligence, passive subdomain discovery, supply-chain security reports and repository comparisons.",
+    x402scan: "",
   },
 };
 
@@ -494,6 +500,235 @@ export const ENDPOINTS: EndpointDef[] = [
           "address": "0x4200000000000000000000000000000000000006",
           "chain": "base"
         }
+      ]
+    }
+  },
+  {
+    "service": "devintel",
+    "baseUrl": "https://devintel-x402-api.vercel.app",
+    "path": "/v1/npm/audit",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "npm package health audit: latest version, weekly downloads, license, maintainer count, last publish date, days since publish, dependency count, live OSV.dev CVE list, 0-100 health score",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "type": "string",
+          "default": "express",
+          "description": "npm package name (scoped names allowed)"
+        },
+        "version": {
+          "type": "string",
+          "description": "Specific version to check for vulnerabilities (defaults to latest)"
+        }
+      }
+    },
+    "example": {
+      "package": "express"
+    }
+  },
+  {
+    "service": "devintel",
+    "baseUrl": "https://devintel-x402-api.vercel.app",
+    "path": "/v1/pypi/audit",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "PyPI package health audit: latest version, summary, license, requires_python, release count, last release date, days since publish, live OSV.dev CVE list, 0-100 health score",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "type": "string",
+          "default": "requests"
+        },
+        "version": {
+          "type": "string",
+          "description": "Specific version to check (defaults to latest)"
+        },
+        "ecosystem": {
+          "type": "string",
+          "description": "Optional; if not PyPI and the package is not on PyPI, falls back to 'requests'"
+        }
+      }
+    },
+    "example": {
+      "package": "requests"
+    }
+  },
+  {
+    "service": "devintel",
+    "baseUrl": "https://devintel-x402-api.vercel.app",
+    "path": "/v1/cve/scan",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "CVE vulnerability scan via OSV.dev for npm, PyPI, Go, crates.io, Maven packages: total vulnerabilities, severity breakdown, top CVEs (ID, summary, aliases, fixed versions, references), recommended upgrade version",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "type": "string",
+          "default": "express"
+        },
+        "ecosystem": {
+          "type": "string",
+          "enum": [
+            "npm",
+            "PyPI",
+            "Go",
+            "crates.io",
+            "Maven"
+          ],
+          "default": "npm"
+        },
+        "version": {
+          "type": "string",
+          "description": "Defaults to the latest published version"
+        }
+      }
+    },
+    "example": {
+      "package": "express",
+      "ecosystem": "npm"
+    }
+  },
+  {
+    "service": "devintel",
+    "baseUrl": "https://devintel-x402-api.vercel.app",
+    "path": "/v1/github/repo-intel",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "GitHub repository due diligence: stars, forks, open issues, watchers, language, license, archived flag, last push, latest release, OpenSSF Scorecard overall score and checks, 0-100 maintenance/trust score",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string",
+          "default": "expressjs/express",
+          "description": "'owner/repo' or GitHub URL"
+        }
+      }
+    },
+    "example": {
+      "repo": "expressjs/express"
+    }
+  },
+  {
+    "service": "devintel",
+    "baseUrl": "https://devintel-x402-api.vercel.app",
+    "path": "/v1/domain/subdomains",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Passive subdomain / attack-surface discovery from public Certificate Transparency logs (crt.sh with Cert Spotter and DNS fallback): unique subdomains, certificate issuers, earliest/latest certificate dates, source flag",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "vercel.com"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        }
+      }
+    },
+    "example": {
+      "domain": "vercel.com",
+      "limit": 50
+    }
+  },
+  {
+    "service": "devintel",
+    "baseUrl": "https://devintel-x402-api.vercel.app",
+    "path": "/v1/stack/security-report",
+    "method": "POST",
+    "priceUsd": 0.5,
+    "description": "Premium supply-chain security report for 1-30 packages (OSV.dev batch + registry metadata): total CVEs, vulnerable packages, stale/abandoned warnings, 0-100 supply-chain score, risk level, prioritized remediation",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "packages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "description": "Defaults to a sample 3-package stack",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "package": {
+                    "type": "string"
+                  },
+                  "ecosystem": {
+                    "type": "string",
+                    "enum": [
+                      "npm",
+                      "PyPI",
+                      "Go",
+                      "crates.io",
+                      "Maven"
+                    ]
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "example": {
+      "packages": [
+        {
+          "package": "express",
+          "ecosystem": "npm"
+        },
+        {
+          "package": "lodash",
+          "ecosystem": "npm",
+          "version": "4.17.20"
+        },
+        {
+          "package": "requests",
+          "ecosystem": "PyPI"
+        }
+      ]
+    }
+  },
+  {
+    "service": "devintel",
+    "baseUrl": "https://devintel-x402-api.vercel.app",
+    "path": "/v1/github/compare",
+    "method": "POST",
+    "priceUsd": 0.75,
+    "description": "Premium side-by-side comparison of 2-5 GitHub repositories: repo intel + OpenSSF Scorecard each, comparison matrix, category winners (mostPopular, mostActive, mostSecure, overallLeader)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "repos": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          },
+          "description": "'owner/repo' strings"
+        }
+      }
+    },
+    "example": {
+      "repos": [
+        "expressjs/express",
+        "fastify/fastify"
       ]
     }
   }

@@ -1,7 +1,7 @@
 {
   "name": "x402-agent-tools",
   "version": "0.1.0",
-  "description": "MCP server and TypeScript client for the AgentIntel and ChainPulse x402 APIs (pay-per-call USDC on Base).",
+  "description": "MCP server and TypeScript client for the AgentIntel, ChainPulse and DevIntel x402 APIs (pay-per-call USDC on Base).",
   "type": "module",
   "license": "MIT",
   "author": "Csababoss-ai",

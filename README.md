@@ -1,9 +1,10 @@
 # x402-agent-tools
 
-MCP server, CLI and TypeScript client for two pay-per-call x402 APIs:
+MCP server, CLI and TypeScript client for three pay-per-call x402 APIs:
 
 - **AgentIntel**: https://agentintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/30b64495-85f1-464a-a3d5-aff9d864c6c4)). Web-to-Markdown, feeds/sitemaps, PDF text extraction, domain recon, SEO/GEO and AI-crawler readiness audits.
 - **ChainPulse**: https://chainpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/95bcd522-1c71-49cd-b767-0ff0df923c5e)). Live token snapshots, DeFi yields, token security scans, wallet profiles, trending DEX pools, token due diligence and token comparisons.
+- **DevIntel**: https://devintel-x402-api.vercel.app. npm/PyPI package health audits, OSV.dev CVE scans, GitHub repository due diligence (including OpenSSF Scorecard), passive subdomain discovery, supply-chain security reports and repository comparisons.
 
 Both use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
 
@@ -39,6 +40,20 @@ Discovery: [`/openapi.json`](https://agentintel-x402-api.vercel.app/openapi.json
 
 Discovery: [`/openapi.json`](https://chainpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://chainpulse-x402-api.vercel.app/.well-known/x402)
 
+### DevIntel
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `devintel_npm_audit` | `POST /v1/npm/audit` | $0.01 | npm package health audit: latest version, weekly downloads, license, maintainer count, last publish date, days since publish, dependency count, live OSV.dev CVE list, 0-100 health score | `{"package":"express"}` |
+| `devintel_pypi_audit` | `POST /v1/pypi/audit` | $0.01 | PyPI package health audit: latest version, summary, license, requires_python, release count, last release date, days since publish, live OSV.dev CVE list, 0-100 health score | `{"package":"requests"}` |
+| `devintel_cve_scan` | `POST /v1/cve/scan` | $0.02 | CVE vulnerability scan via OSV.dev for npm, PyPI, Go, crates.io, Maven packages: total vulnerabilities, severity breakdown, top CVEs (ID, summary, aliases, fixed versions, references), recommended upgrade version | `{"package":"express","ecosystem":"npm"}` |
+| `devintel_github_repo_intel` | `POST /v1/github/repo-intel` | $0.02 | GitHub repository due diligence: stars, forks, open issues, watchers, language, license, archived flag, last push, latest release, OpenSSF Scorecard overall score and checks, 0-100 maintenance/trust score | `{"repo":"expressjs/express"}` |
+| `devintel_domain_subdomains` | `POST /v1/domain/subdomains` | $0.02 | Passive subdomain / attack-surface discovery from public Certificate Transparency logs (crt.sh with Cert Spotter and DNS fallback): unique subdomains, certificate issuers, earliest/latest certificate dates, source flag | `{"domain":"vercel.com","limit":50}` |
+| `devintel_stack_security_report` | `POST /v1/stack/security-report` | $0.50 | Premium supply-chain security report for 1-30 packages (OSV.dev batch + registry metadata): total CVEs, vulnerable packages, stale/abandoned warnings, 0-100 supply-chain score, risk level, prioritized remediation | `{"packages":[{"package":"express","ecosystem":"npm"},{"package":"lodash","ecosystem":"npm","version":"4.17.20"},{"package":"requests","ecosystem":"PyPI"}]}` |
+| `devintel_github_compare` | `POST /v1/github/compare` | $0.75 | Premium side-by-side comparison of 2-5 GitHub repositories: repo intel + OpenSSF Scorecard each, comparison matrix, category winners (mostPopular, mostActive, mostSecure, overallLeader) | `{"repos":["expressjs/express","fastify/fastify"]}` |
+
+Discovery: [`/openapi.json`](https://devintel-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://devintel-x402-api.vercel.app/.well-known/x402)
+
 ## MCP server
 
 Works with any MCP client that launches stdio servers (Claude Desktop, Cursor, and others).
@@ -69,7 +84,7 @@ cd x402-agent-tools && npm install && npm run build
 Tools exposed:
 
 - `x402_list_endpoints`: lists every endpoint, price and example input. Free, no network call.
-- One tool per endpoint (14 total, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
+- One tool per endpoint (21 total, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
 
 Environment variables:
 

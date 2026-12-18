@@ -55,9 +55,9 @@ export function createServer(client = X402AgentToolsClient.fromEnv()): McpServer
   server.registerTool(
     "x402_list_endpoints",
     {
-      title: "List AgentIntel and ChainPulse x402 endpoints",
-      description: "List all AgentIntel and ChainPulse endpoints with path, price (USDC on Base), description and example input. Free; makes no network calls.",
-      inputSchema: { service: z.enum(["agentintel", "chainpulse"]).optional().describe("Limit to one service") },
+      title: "List AgentIntel, ChainPulse and DevIntel x402 endpoints",
+      description: "List all AgentIntel, ChainPulse and DevIntel endpoints with path, price (USDC on Base), description and example input. Free; makes no network calls.",
+      inputSchema: { service: z.enum(["agentintel", "chainpulse", "devintel"]).optional().describe("Limit to one service") },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async ({ service }) => {
