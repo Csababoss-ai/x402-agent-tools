@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Csababoss-ai/x402-agent-tools",
+  "title": "x402 Agent Tools",
+  "description": "MCP server, CLI and client for 21 pay-per-call x402 endpoints: AgentIntel, ChainPulse and DevIntel.",
+  "repository": {
+    "url": "https://github.com/Csababoss-ai/x402-agent-tools",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Csababoss-ai/x402-agent-tools/releases/download/v0.1.0/x402-agent-tools.mcpb",
+      "fileSha256": "527558cf108833c1ca7d36c2e726ae49391ca79e874fd80378b9a3ea06bc9cad",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "manifest_version": "0.3",
+  "name": "x402-agent-tools",
+  "display_name": "x402 Agent Tools",
+  "version": "0.1.0",
+  "description": "MCP server for 21 pay-per-call x402 endpoints across the AgentIntel, ChainPulse and DevIntel APIs (USDC on Base).",
+  "long_description": "Stdio MCP server exposing one tool per endpoint of the AgentIntel (web, domain, PDF, feed and SEO/GEO intelligence), ChainPulse (crypto, DeFi, token security and wallets) and DevIntel (npm/PyPI, CVE, GitHub and subdomain intelligence) x402 v2 APIs, plus a free x402_list_endpoints tool. Paid calls are signed only when EVM_PRIVATE_KEY is set and the price is within X402_MAX_PRICE_USD.",
+  "author": { "name": "Csababoss-ai", "url": "https://github.com/Csababoss-ai" },
+  "repository": { "type": "git", "url": "https://github.com/Csababoss-ai/x402-agent-tools" },
+  "homepage": "https://github.com/Csababoss-ai/x402-agent-tools#readme",
+  "license": "MIT",
+  "keywords": ["x402", "mcp", "base", "usdc", "ai-agents"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/mcp.js"],
+      "env": {
+        "EVM_PRIVATE_KEY": "${user_config.evm_private_key}",
+        "X402_MAX_PRICE_USD": "${user_config.max_price_usd}"
+      }
+    }
+  },
+  "user_config": {
+    "evm_private_key": {
+      "type": "string",
+      "title": "Base wallet private key",
+      "description": "Private key of a dedicated Base wallet holding a small USDC balance. Leave empty to only see prices (quote-only mode).",
+      "sensitive": true,
+      "required": false
+    },
+    "max_price_usd": {
+      "type": "string",
+      "title": "Max price per call (USD)",
+      "description": "Calls priced above this are refused before any payment is signed.",
+      "default": "1.00",
+      "required": false
+    }
+  },
+  "compatibility": { "runtimes": { "node": ">=20.0.0" } }
+}
