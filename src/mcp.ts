@@ -5,7 +5,7 @@ import { z } from "zod";
 import { ENDPOINTS, SERVICES, toolName, type ServiceId } from "./catalog.js";
 import { X402AgentToolsClient } from "./client.js";
 
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 
 function jsonSchemaToZod(schema: Record<string, unknown> | undefined): z.ZodTypeAny {
   if (!schema) return z.unknown();
@@ -55,8 +55,8 @@ export function createServer(client = X402AgentToolsClient.fromEnv()): McpServer
   server.registerTool(
     "x402_list_endpoints",
     {
-      title: "List x402 endpoints across all 8 API baskets",
-      description: "List all 56 paid endpoints of the 8 x402 API baskets (AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge, TrustPulse) with path, price (USDC on Base), description and example input. Free; makes no network calls.",
+      title: "List x402 endpoints across all 10 API baskets",
+      description: "List all 70 paid endpoints of the 10 x402 API baskets (AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge, TrustPulse, CloudPulse, DataForge) with path, price (USDC on Base), description and example input. Free; makes no network calls.",
       inputSchema: { service: z.enum(Object.keys(SERVICES) as [ServiceId, ...ServiceId[]]).optional().describe("Limit to one service (basket)") },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },

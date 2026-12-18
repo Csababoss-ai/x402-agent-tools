@@ -1,7 +1,7 @@
 {
   "name": "x402-agent-tools",
-  "version": "0.2.0",
-  "description": "MCP server, CLI and TypeScript client for 8 x402 API baskets (56 pay-per-call endpoints, USDC on Base): AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge and TrustPulse.",
+  "version": "0.3.0",
+  "description": "MCP server, CLI and TypeScript client for 10 x402 API baskets (70 pay-per-call endpoints, USDC on Base): AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge, TrustPulse, CloudPulse and DataForge. Hub: https://rolenod.com",
   "type": "module",
   "license": "MIT",
   "author": "Csababoss-ai",
@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/Csababoss-ai/x402-agent-tools.git"
   },
-  "homepage": "https://github.com/Csababoss-ai/x402-agent-tools#readme",
+  "homepage": "https://rolenod.com",
   "keywords": [
     "x402",
     "mcp",
@@ -19,7 +19,9 @@
     "defi",
     "seo",
     "web-scraping",
-    "model-context-protocol"
+    "model-context-protocol",
+    "cloud-infrastructure",
+    "data-tools"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

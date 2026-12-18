@@ -1,4 +1,4 @@
-// Smoke test: spawns the stdio MCP server, checks list_tools (56 paid + 1 free), catalog vs live openapi.json.
+// Smoke test: spawns the stdio MCP server, checks list_tools (70 paid + 1 free), catalog vs live openapi.json.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { ENDPOINTS, SERVICES, toolName } from "../dist/catalog.js";
@@ -13,15 +13,15 @@ const transport = new StdioClientTransport({ command: process.execPath, args: [n
 const client = new Client({ name: "smoke", version: "0.0.0" });
 await client.connect(transport);
 const info = client.getServerVersion();
-check(info?.version === "0.2.0", `server version ${info?.version}`);
+check(info?.version === "0.3.0", `server version ${info?.version}`);
 const { tools } = await client.listTools();
 const names = tools.map((t) => t.name);
 const paid = names.filter((n) => n !== "x402_list_endpoints");
 check(names.includes("x402_list_endpoints"), "free x402_list_endpoints missing");
-check(paid.length === 56, `paid tools = ${paid.length}`);
+check(paid.length === 70, `paid tools = ${paid.length}`);
 check(new Set(names).size === names.length, "duplicate tool names");
-check(Object.keys(SERVICES).length === 8, `services = ${Object.keys(SERVICES).length}`);
-check(ENDPOINTS.length === 56, `catalog endpoints = ${ENDPOINTS.length}`);
+check(Object.keys(SERVICES).length === 10, `services = ${Object.keys(SERVICES).length}`);
+check(ENDPOINTS.length === 70, `catalog endpoints = ${ENDPOINTS.length}`);
 const byService = {};
 for (const e of ENDPOINTS) byService[e.service] = (byService[e.service] ?? 0) + 1;
 for (const [s, n] of Object.entries(byService)) check(n === 7, `${s} has ${n} endpoints`);
@@ -41,10 +41,10 @@ for (const e of ENDPOINTS) {
 
 const list = await client.callTool({ name: "x402_list_endpoints", arguments: {} });
 const payload = JSON.parse(list.content[0].text);
-check(payload.endpoints.length === 56, `list tool returned ${payload.endpoints.length}`);
+check(payload.endpoints.length === 70, `list tool returned ${payload.endpoints.length}`);
 check(payload.walletConfigured === false, "wallet should not be configured in smoke test");
-const listTp = await client.callTool({ name: "x402_list_endpoints", arguments: { service: "trustpulse" } });
-check(JSON.parse(listTp.content[0].text).endpoints.length === 7, "service filter trustpulse");
+const listTp = await client.callTool({ name: "x402_list_endpoints", arguments: { service: "dataforge" } });
+check(JSON.parse(listTp.content[0].text).endpoints.length === 7, "service filter dataforge");
 
 // quote_only call through MCP for one endpoint per basket (unpaid, no payment signed)
 const quoteStatuses = [];
@@ -75,15 +75,15 @@ if (live) {
       check(JSON.stringify(schema) === JSON.stringify(e.inputSchema), `${s} ${e.path} inputSchema differs`);
     }
   }
-  // unpaid 402 probes with example bodies for all 56 (no payment)
+  // unpaid 402 probes with example bodies for all 70 (no payment)
   const c = X402AgentToolsClient.fromEnv({});
   let ok402 = 0;
   for (const e of ENDPOINTS) {
     const r = await c.call(e.service, e.path, e.example, { quoteOnly: true });
     if (r.status === 402) ok402++; else console.error("probe", e.service, e.path, r.status, r.error);
   }
-  check(ok402 === 56, `unpaid probes returned 402 for ${ok402}/56`);
-  console.log(`live checks: unpaid 402 probes ${ok402}/56`);
+  check(ok402 === 70, `unpaid probes returned 402 for ${ok402}/70`);
+  console.log(`live checks: unpaid 402 probes ${ok402}/70`);
 }
 await client.close();
 console.log(`MCP tools: ${tools.length} total = ${paid.length} paid + ${names.length - paid.length} free; services: ${JSON.stringify(byService)}`);

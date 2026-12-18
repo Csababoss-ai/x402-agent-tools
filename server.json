@@ -2,17 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Csababoss-ai/x402-agent-tools",
   "title": "x402 Agent Tools",
-  "description": "MCP server, CLI and client for 56 pay-per-call x402 endpoints across 8 API baskets.",
+  "description": "MCP server, CLI and client for 70 pay-per-call x402 endpoints across 10 API baskets. https://rolenod.com",
   "repository": {
     "url": "https://github.com/Csababoss-ai/x402-agent-tools",
     "source": "github"
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Csababoss-ai/x402-agent-tools/releases/download/v0.2.0/x402-agent-tools.mcpb",
-      "fileSha256": "0bd82dda7af5de1c6ed34e1c53a23c14c8afefec64c21b3756939f0e3181ea43",
+      "identifier": "https://github.com/Csababoss-ai/x402-agent-tools/releases/download/v0.3.0/x402-agent-tools.mcpb",
+      "fileSha256": "c1ff831732724ec113d3269881e5cecf3751b8f1e50e8c6db554589004664868",
       "transport": {
         "type": "stdio"
       }

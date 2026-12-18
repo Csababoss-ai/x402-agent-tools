@@ -1,5 +1,5 @@
 // Generated from the live /.well-known/x402 and /openapi.json of each service (2026-12-18).
-export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse";
+export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse" | "cloudpulse" | "dataforge";
 
 export interface EndpointDef {
   service: ServiceId;
@@ -60,6 +60,18 @@ export const SERVICES: Record<ServiceId, { name: string; baseUrl: string; summar
     baseUrl: "https://trustpulse-x402-api.vercel.app",
     summary: "GLEIF legal entity (LEI) verification, security.txt checks, privacy/tracker audits, legal and trust page discovery, transport and email security compliance, vendor compliance dossiers and comparisons.",
     x402scan: "https://www.x402scan.com/server/71e97392-0a4a-47b4-a214-21a154d340dd",
+  },
+  cloudpulse: {
+    name: "CloudPulse",
+    baseUrl: "https://cloudpulse-x402-api.vercel.app",
+    summary: "BGP/RPKI routing validation, live TLS certificate audits, HTTP/CDN redirect tracing, SPF/DMARC/BIMI/MTA-STS email authentication audits, live cloud provider status aggregation, infrastructure resilience dossiers and benchmarks.",
+    x402scan: "https://www.x402scan.com/server/7ceee9cf-446e-441d-9dfd-68ee6bb01ea0",
+  },
+  dataforge: {
+    name: "DataForge",
+    baseUrl: "https://dataforge-x402-api.vercel.app",
+    summary: "CSV profiling, JSON Schema validation and inference, JWT and X.509 inspection, cron and regex explanation, Markdown audits, dataset quality reports and schema/data diffs.",
+    x402scan: "https://www.x402scan.com/server/dd77bd58-9d78-4070-a8b9-cefe1193b74b",
   },
 };
 
@@ -1925,6 +1937,517 @@ export const ENDPOINTS: EndpointDef[] = [
           "company": "Vercel"
         }
       ]
+    }
+  },
+  {
+    "service": "cloudpulse",
+    "baseUrl": "https://cloudpulse-x402-api.vercel.app",
+    "path": "/v1/net/bgp-rpki",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "BGP routing & RPKI origin validation for an IP or domain (domain resolved via DNS-over-HTTPS): announced BGP prefix, origin ASN(s), AS holder name, registry block, RPKI ROA validity (valid/invalid/unknown), multi-origin (MOAS) flag and a BGP security score, via the free RIPEstat Data API",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "default": "1.1.1.1",
+          "description": "Public IPv4/IPv6 address (takes precedence over domain). Private/reserved IPs are rejected."
+        },
+        "domain": {
+          "type": "string",
+          "default": "cloudflare.com",
+          "description": "Domain name to inspect (a URL is also accepted)"
+        }
+      }
+    },
+    "example": {
+      "domain": "cloudflare.com",
+      "ip": "1.1.1.1"
+    }
+  },
+  {
+    "service": "cloudpulse",
+    "baseUrl": "https://cloudpulse-x402-api.vercel.app",
+    "path": "/v1/net/tls-audit",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Live TLS inspection on port 443 (SSRF-safe): certificate subject, issuer, SAN count and sample, validFrom/validTo, days until expiry, serial, SHA-256 fingerprint, signature algorithm, key type/size, chain length, negotiated TLS protocol, cipher suite, ALPN, chain trust, self-signed/expired checks, issues and a 0-100 TLS health score with grade",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "cloudflare.com",
+          "description": "Domain name to inspect (a URL is also accepted)"
+        }
+      }
+    },
+    "example": {
+      "domain": "cloudflare.com"
+    }
+  },
+  {
+    "service": "cloudpulse",
+    "baseUrl": "https://cloudpulse-x402-api.vercel.app",
+    "path": "/v1/net/http-trace",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "HTTP redirect chain trace (up to 10 hops, SSRF-safe, every hop re-validated) for a URL or domain: per-hop status, Location, timing ms, final URL and status, HTTP-to-HTTPS upgrade check, server/CDN fingerprint (Cloudflare, Vercel, Fastly, AWS CloudFront, Akamai, Netlify, ...), HSTS, Alt-Svc / HTTP/3, compression, cache and security headers, 0-100 HTTP resilience score",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "default": "https://cloudflare.com",
+          "description": "http(s) URL on port 80/443"
+        },
+        "domain": {
+          "type": "string",
+          "default": "cloudflare.com",
+          "description": "Domain name to inspect (a URL is also accepted)"
+        }
+      }
+    },
+    "example": {
+      "domain": "cloudflare.com",
+      "url": "https://cloudflare.com"
+    }
+  },
+  {
+    "service": "cloudpulse",
+    "baseUrl": "https://cloudpulse-x402-api.vercel.app",
+    "path": "/v1/net/email-auth",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Email authentication & transport security audit via DNS-over-HTTPS: MX records + provider detection (Google Workspace, Microsoft 365, Proton, Fastmail, ...), SPF record with recursive DNS-lookup count and all-mechanism policy, DMARC policy (none/quarantine/reject) with pct/rua/ruf/alignment, BIMI, MTA-STS (TXT + policy file mode/mx), TLS-RPT, 0-100 email security score and grade",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "cloudflare.com",
+          "description": "Domain name to inspect (a URL is also accepted)"
+        }
+      }
+    },
+    "example": {
+      "domain": "cloudflare.com"
+    }
+  },
+  {
+    "service": "cloudpulse",
+    "baseUrl": "https://cloudpulse-x402-api.vercel.app",
+    "path": "/v1/cloud/status",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Live status aggregator across major cloud & developer providers (GitHub, Cloudflare, Vercel, OpenAI, Anthropic, Stripe; optionally Netlify, npm, Supabase) from their free public status JSON: overall indicator per provider, active incident count, active incidents, degraded components, scheduled maintenance and impacted providers; optional 'providers' filter",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "github",
+              "cloudflare",
+              "vercel",
+              "openai",
+              "anthropic",
+              "stripe",
+              "netlify",
+              "npm",
+              "supabase",
+              "all"
+            ]
+          },
+          "description": "Optional subset of providers (default: github, cloudflare, vercel, openai, anthropic, stripe)"
+        },
+        "domain": {
+          "type": "string",
+          "default": "cloudflare.com",
+          "description": "Domain name to inspect (a URL is also accepted)"
+        }
+      }
+    },
+    "example": {
+      "domain": "cloudflare.com"
+    }
+  },
+  {
+    "service": "cloudpulse",
+    "baseUrl": "https://cloudpulse-x402-api.vercel.app",
+    "path": "/v1/infra/resilience-report",
+    "method": "POST",
+    "priceUsd": 0.5,
+    "description": "Comprehensive single-domain infrastructure & security resilience dossier: BGP/RPKI, TLS certificate audit, HTTP/CDN trace, email authentication (SPF/DMARC/BIMI/MTA-STS/TLS-RPT) and DNS resilience (nameserver redundancy, DNSSEC, CAA, IPv6), combined into an overall resilience score (0-100), grade, risk tier and prioritized remediation recommendations",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "cloudflare.com",
+          "description": "Domain name to inspect (a URL is also accepted)"
+        }
+      }
+    },
+    "example": {
+      "domain": "cloudflare.com"
+    }
+  },
+  {
+    "service": "cloudpulse",
+    "baseUrl": "https://cloudpulse-x402-api.vercel.app",
+    "path": "/v1/infra/compare",
+    "method": "POST",
+    "priceUsd": 0.75,
+    "description": "Side-by-side infrastructure & security resilience benchmark for 2-5 domains (default [\"cloudflare.com\",\"vercel.com\"]): full resilience profile per domain, comparison matrix, ranking, category winners (TLS, HTTP/CDN, Email Auth, BGP/RPKI, DNS, overall) and a ranked summary",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domains": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "cloudflare.com",
+            "vercel.com"
+          ]
+        }
+      }
+    },
+    "example": {
+      "domains": [
+        "cloudflare.com",
+        "vercel.com"
+      ]
+    }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/csv-profile",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "CSV profiler: parses rows/headers (quoted commas and newlines, auto-detected delimiters), infers column types (integer, number, boolean, date, email, url, uuid, string), and returns per-column null count/%, distinct count, top values, numeric min/max/mean/median/p95/std-dev/quartiles, IQR/z-score outliers, date ranges, duplicate rows, anomalies and JSON sample rows",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "csv": {
+          "type": "string",
+          "description": "CSV text (comma, semicolon, tab or pipe delimited; quoted fields supported). Omit to use the built-in sample sales dataset."
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Alternative: JSON array of row objects (max 10,000)"
+        },
+        "delimiter": {
+          "type": "string",
+          "description": "Optional explicit delimiter"
+        }
+      }
+    },
+    "example": {
+      "csv": "order_id,customer_email,region,units,unit_price,revenue,ordered_at,returned\n1001,alice@example.com,EU,3,19.99,59.97,2026-01-04,false\n1002,bob@example.com,US,1,49.50,49.50,2026-01-05,false\n1003,carol@example.com,EU,5,19.99,99.95,2026-01-05,true\n1004,dave@example.com,APAC,2,120.00,240.00,2026-01-06,false\n1005,,US,4,19.99,79.96,2026-01-07,false\n1007,frank@example.com,US,250,19.99,4997.50,2026-01-09,false",
+      "records": [
+        {
+          "customer_id": "C001",
+          "email": "alice@example.com",
+          "country": "RO",
+          "monthly_spend": 49,
+          "plan": "pro"
+        },
+        {
+          "customer_id": "C002",
+          "email": "bob@example.com",
+          "country": "US",
+          "monthly_spend": 19,
+          "plan": "basic"
+        },
+        {
+          "customer_id": "C003",
+          "email": null,
+          "country": "RO",
+          "monthly_spend": 49,
+          "plan": "pro"
+        },
+        {
+          "customer_id": "C002",
+          "email": "bob@example.com",
+          "country": "US",
+          "monthly_spend": 19,
+          "plan": "basic"
+        },
+        {
+          "customer_id": "C004",
+          "email": "dave@example",
+          "country": "KR",
+          "monthly_spend": 1490,
+          "plan": "enterprise"
+        }
+      ]
+    }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/json-schema-validate",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "JSON Schema validator & inferrer: validates 'data' against a Draft-04/06/07/2019-09/2020-12 schema and returns structured errors (path, keyword, message, expected/actual), or infers a clean JSON Schema (types, formats, required fields, merged array-of-object shapes) from 'data' when 'schema' is omitted or inferSchema=true",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "description": "JSON value to validate or to infer a schema from"
+        },
+        "schema": {
+          "type": "object",
+          "description": "Optional JSON Schema; omit to infer"
+        },
+        "inferSchema": {
+          "type": "boolean",
+          "default": false
+        },
+        "formatAsError": {
+          "type": "boolean",
+          "default": false,
+          "description": "Treat format mismatches as errors instead of warnings"
+        }
+      }
+    },
+    "example": {
+      "data": {
+        "id": "ord_1001",
+        "customer": {
+          "email": "alice@example.com",
+          "name": "Alice"
+        },
+        "items": [
+          {
+            "sku": "SKU-1",
+            "qty": 3,
+            "price": 19.99
+          }
+        ],
+        "total": 59.97,
+        "currency": "USD",
+        "paid": true
+      },
+      "schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "total"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ord_[0-9]+$"
+          },
+          "total": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "paid": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/jwt-x509-inspect",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "JWT & X.509 inspector: decodes JWT header/payload, computes expiry status (expired, expiresInSeconds, issuedAt, lifetime) and runs security checks (alg none, HMAC/algorithm-confusion, missing exp/aud/iss, jku/x5u, suspicious kid, long lifetime); or parses a PEM X.509 certificate (subject, issuer, validity, daysUntilExpiry, SHA-256 fingerprint, SANs, key usage, key type/size, chain links). Stateless: tokens are never logged or stored",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jwt": {
+          "type": "string",
+          "description": "JWT/JWS string (Bearer prefix allowed)"
+        },
+        "certificate": {
+          "type": "string",
+          "description": "PEM X.509 certificate (chain allowed)"
+        }
+      }
+    },
+    "example": {
+      "jwt": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRhdGFmb3JnZS1zYW1wbGUtMjAyNiJ9.eyJpc3MiOiJodHRwczovL2F1dGguZGF0YWZvcmdlLmV4YW1wbGUiLCJzdWIiOiJhZ2VudC1kZW1vLTAwMSIsImF1ZCI6Imh0dHBzOi8vYXBpLmRhdGFmb3JnZS5leGFtcGxlIiwiaWF0IjoxNzk3NTgwODA0LCJleHAiOjE3OTc1ODQ0MDQsInNjb3BlIjoiZGF0YTpyZWFkIGRhdGE6d3JpdGUiLCJyb2xlIjoiYW5hbHlzdCJ9.bQNd9lZjqAXcvsBIbjiIlRaMobOAQRG6d8-SuWjnv1HgoXiUlCt7DWR6Rb8vDCkMLmUt9NLodmM5J8Ety8XX5Q"
+    }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/cron-regex-explain",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Cron & regex explainer: human-readable explanation of a 5-field cron expression (lists, ranges, steps, names, aliases) with the next N run times in UTC (N up to 20), and/or a token-by-token regex explanation with match results, numbered/named capture groups and a static ReDoS risk check (nested quantifiers, overlapping alternations); regex execution is sandboxed with a hard timeout",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cron": {
+          "type": "string",
+          "description": "5-field cron expression, e.g. '*/15 9-17 * * 1-5'"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10
+        },
+        "regex": {
+          "type": "string",
+          "description": "JavaScript regular expression pattern"
+        },
+        "flags": {
+          "type": "string",
+          "description": "Regex flags (d g i m s u v y)"
+        },
+        "text": {
+          "type": "string",
+          "description": "Text to test the regex against"
+        }
+      }
+    },
+    "example": {
+      "cron": "*/15 9-17 * * 1-5",
+      "regex": "^(?<user>[\\w.+-]+)@(?<domain>[\\w-]+(?:\\.[\\w-]+)+)$"
+    }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/markdown-audit",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Markdown audit: sanitized HTML (raw HTML escaped, javascript: URLs neutralized), table of contents with heading slugs and levels, extracted links, images and code blocks, word/sentence/syllable counts, estimated reading time, Flesch Reading Ease and Flesch-Kincaid grade, plus heading-hierarchy and SEO structure warnings with a 0-100 structure score",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "markdown": {
+          "type": "string",
+          "description": "Markdown text (omit to use the built-in sample document)"
+        }
+      }
+    },
+    "example": {
+      "markdown": "# Getting Started with x402\n\nx402 lets **AI agents** pay for API calls with *USDC on Base*.\n\n## How payment works\n\n1. Send a request.\n2. Receive HTTP 402.\n3. Retry with payment.\n\nRead the [x402 documentation](https://docs.x402.org)."
+    }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/dataset-quality-report",
+    "method": "POST",
+    "priceUsd": 0.5,
+    "description": "Dataset quality audit for CSV or JSON records (up to 10,000 rows): inferred JSON Schema, per-column profile, completeness matrix, exact and near-duplicate row detection, numeric outlier scan (IQR and z-score), consistency checks (mixed types, casing, date formats, invalid emails), PII pattern detection (emails, phones, SSN, IBAN, payment cards, IPs — masked in the report), overall 0-100 quality score with grade and prioritized cleaning recommendations",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "csv": {
+          "type": "string",
+          "description": "CSV text (comma, semicolon, tab or pipe delimited; quoted fields supported). Omit to use the built-in sample sales dataset."
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "JSON array of row objects (max 10,000 rows)"
+        }
+      }
+    },
+    "example": {
+      "csv": "order_id,customer_email,region,units,unit_price,revenue,ordered_at,returned\n1001,alice@example.com,EU,3,19.99,59.97,2026-01-04,false\n1002,bob@example.com,US,1,49.50,49.50,2026-01-05,false\n1003,carol@example.com,EU,5,19.99,99.95,2026-01-05,true\n1004,dave@example.com,APAC,2,120.00,240.00,2026-01-06,false\n1005,,US,4,19.99,79.96,2026-01-07,false\n1007,frank@example.com,US,250,19.99,4997.50,2026-01-09,false",
+      "records": [
+        {
+          "customer_id": "C001",
+          "email": "alice@example.com",
+          "country": "RO",
+          "monthly_spend": 49,
+          "plan": "pro"
+        },
+        {
+          "customer_id": "C002",
+          "email": "bob@example.com",
+          "country": "US",
+          "monthly_spend": 19,
+          "plan": "basic"
+        },
+        {
+          "customer_id": "C003",
+          "email": null,
+          "country": "RO",
+          "monthly_spend": 49,
+          "plan": "pro"
+        },
+        {
+          "customer_id": "C002",
+          "email": "bob@example.com",
+          "country": "US",
+          "monthly_spend": 19,
+          "plan": "basic"
+        },
+        {
+          "customer_id": "C004",
+          "email": "dave@example",
+          "country": "KR",
+          "monthly_spend": 1490,
+          "plan": "enterprise"
+        }
+      ]
+    }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/schema-diff",
+    "method": "POST",
+    "priceUsd": 0.75,
+    "description": "Schema & data diff: compares 'before' and 'after' (two JSON objects/arrays, two CSV strings/record arrays, or two JSON Schemas) with added/removed/renamed-candidate fields, type changes, constraint and enum changes, breaking vs non-breaking classification, per-column null and numeric distribution drift, row-level added/removed/changed summary (keyed by id column when available) and a prioritized migration checklist",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "description": "Previous JSON object/array, CSV string, record array or JSON Schema"
+        },
+        "after": {
+          "description": "New JSON object/array, CSV string, record array or JSON Schema"
+        }
+      }
+    },
+    "example": {
+      "before": {
+        "id": "ord_1001",
+        "region": "EU",
+        "total": 59.97,
+        "currency": "USD",
+        "notes": "gift"
+      },
+      "after": {
+        "id": "ord_1001",
+        "market": "EU",
+        "total": "59.97",
+        "currency": "USD",
+        "channel": "web"
+      }
     }
   }
 ];

@@ -1,6 +1,8 @@
 # x402-agent-tools
 
-MCP server, CLI and TypeScript client for **8 pay-per-call x402 API baskets (56 paid endpoints)**:
+> **Browse all 10 APIs, interactive docs, free x402 tools, and live status at [rolenod.com](https://rolenod.com)** · machine-readable index for AI agents: [rolenod.com/llms.txt](https://rolenod.com/llms.txt)
+
+MCP server, CLI and TypeScript client for **10 pay-per-call x402 API baskets (70 paid endpoints)**. It exposes **71 MCP tools**: one tool per paid endpoint plus the free `x402_list_endpoints` discovery tool. Payments are **USDC on Base**, with no API keys or accounts.
 
 1. **AgentIntel**: https://agentintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/30b64495-85f1-464a-a3d5-aff9d864c6c4)). Web-to-Markdown, feeds/sitemaps, PDF text extraction, domain recon, SEO/GEO and AI-crawler readiness audits.
 2. **ChainPulse**: https://chainpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/95bcd522-1c71-49cd-b767-0ff0df923c5e)). Live token snapshots, DeFi yields, token security scans, wallet profiles, trending DEX pools, token due diligence and token comparisons.
@@ -10,8 +12,10 @@ MCP server, CLI and TypeScript client for **8 pay-per-call x402 API baskets (56 
 6. **SciIntel**: https://sciintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/9fc812da-9027-453a-b1c4-ee8744ca4f06)). arXiv and PubMed search, DOI resolution (Crossref + OpenAlex), Wikipedia entity briefs, Hacker News pulse, multi-source literature reviews and research topic comparisons.
 7. **MediaForge**: https://mediaforge-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/dd20d26c-0933-4952-b6d5-9ca1d839fbda)). QR codes, SVG charts, OpenGraph social cards, HTML table extraction, image inspection, executive SVG dashboards and social preview audits.
 8. **TrustPulse**: https://trustpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/71e97392-0a4a-47b4-a214-21a154d340dd)). GLEIF legal entity (LEI) verification, security.txt checks, privacy/tracker audits, legal and trust page discovery, transport and email security compliance, vendor compliance dossiers and vendor comparisons.
+9. **CloudPulse**: https://cloudpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/7ceee9cf-446e-441d-9dfd-68ee6bb01ea0)). BGP/RPKI routing validation, live TLS certificate audits, HTTP/CDN redirect tracing, SPF/DMARC/BIMI/MTA-STS email authentication audits, live cloud provider status aggregation, infrastructure resilience dossiers and benchmarks.
+10. **DataForge**: https://dataforge-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/dd77bd58-9d78-4070-a8b9-cefe1193b74b)). CSV profiling, JSON Schema validation and inference, JWT and X.509 inspection, cron and regex explanation, Markdown audits, dataset quality reports and schema/data diffs.
 
-All 8 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
+All 10 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
 
 Registered in the Official MCP Registry as [`io.github.Csababoss-ai/x402-agent-tools`](https://registry.modelcontextprotocol.io/v0.1/servers?search=Csababoss-ai).
 
@@ -131,6 +135,35 @@ Discovery: [`/openapi.json`](https://mediaforge-x402-api.vercel.app/openapi.json
 
 Discovery: [`/openapi.json`](https://trustpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://trustpulse-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/71e97392-0a4a-47b4-a214-21a154d340dd)
 
+### CloudPulse
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `cloudpulse_net_bgp_rpki` | `POST /v1/net/bgp-rpki` | $0.01 | BGP routing & RPKI origin validation for an IP or domain (domain resolved via DNS-over-HTTPS): announced BGP prefix, origin ASN(s), AS holder name, registry block, RPKI ROA validity (valid/invalid/unknown), multi-origin (MOAS) flag and a BGP security score, via the free RIPEstat Data API | `{"domain":"cloudflare.com","ip":"1.1.1.1"}` |
+| `cloudpulse_net_tls_audit` | `POST /v1/net/tls-audit` | $0.01 | Live TLS inspection on port 443 (SSRF-safe): certificate subject, issuer, SAN count and sample, validFrom/validTo, days until expiry, serial, SHA-256 fingerprint, signature algorithm, key type/size, chain length, negotiated TLS protocol, cipher suite, ALPN, chain trust, self-signed/expired checks, issues and a 0-100 TLS health score with grade | `{"domain":"cloudflare.com"}` |
+| `cloudpulse_net_http_trace` | `POST /v1/net/http-trace` | $0.02 | HTTP redirect chain trace (up to 10 hops, SSRF-safe, every hop re-validated) for a URL or domain: per-hop status, Location, timing ms, final URL and status, HTTP-to-HTTPS upgrade check, server/CDN fingerprint (Cloudflare, Vercel, Fastly, AWS CloudFront, Akamai, Netlify, ...), HSTS, Alt-Svc / HTTP/3, compression, cache and security headers, 0-100 HTTP resilience score | `{"domain":"cloudflare.com","url":"https://cloudflare.com"}` |
+| `cloudpulse_net_email_auth` | `POST /v1/net/email-auth` | $0.02 | Email authentication & transport security audit via DNS-over-HTTPS: MX records + provider detection (Google Workspace, Microsoft 365, Proton, Fastmail, ...), SPF record with recursive DNS-lookup count and all-mechanism policy, DMARC policy (none/quarantine/reject) with pct/rua/ruf/alignment, BIMI, MTA-STS (TXT + policy file mode/mx), TLS-RPT, 0-100 email security score and grade | `{"domain":"cloudflare.com"}` |
+| `cloudpulse_cloud_status` | `POST /v1/cloud/status` | $0.02 | Live status aggregator across major cloud & developer providers (GitHub, Cloudflare, Vercel, OpenAI, Anthropic, Stripe; optionally Netlify, npm, Supabase) from their free public status JSON: overall indicator per provider, active incident count, active incidents, degraded components, scheduled maintenance and impacted providers; optional 'providers' filter | `{"domain":"cloudflare.com"}` |
+| `cloudpulse_infra_resilience_report` | `POST /v1/infra/resilience-report` | $0.50 | Comprehensive single-domain infrastructure & security resilience dossier: BGP/RPKI, TLS certificate audit, HTTP/CDN trace, email authentication (SPF/DMARC/BIMI/MTA-STS/TLS-RPT) and DNS resilience (nameserver redundancy, DNSSEC, CAA, IPv6), combined into an overall resilience score (0-100), grade, risk tier and prioritized remediation recommendations | `{"domain":"cloudflare.com"}` |
+| `cloudpulse_infra_compare` | `POST /v1/infra/compare` | $0.75 | Side-by-side infrastructure & security resilience benchmark for 2-5 domains (default ["cloudflare.com","vercel.com"]): full resilience profile per domain, comparison matrix, ranking, category winners (TLS, HTTP/CDN, Email Auth, BGP/RPKI, DNS, overall) and a ranked summary | `{"domains":["cloudflare.com","vercel.com"]}` |
+
+Discovery: [`/openapi.json`](https://cloudpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://cloudpulse-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/7ceee9cf-446e-441d-9dfd-68ee6bb01ea0)
+
+
+### DataForge
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `dataforge_data_csv_profile` | `POST /v1/data/csv-profile` | $0.01 | CSV profiler: parses rows/headers (quoted commas and newlines, auto-detected delimiters), infers column types (integer, number, boolean, date, email, url, uuid, string), and returns per-column null count/%, distinct count, top values, numeric min/max/mean/median/p95/std-dev/quartiles, IQR/z-score outliers, date ranges, duplicate rows, anomalies and JSON sample rows | `{"csv":"order_id,region,revenue\n1001,EU,59.97\n1002,US,49.50"}` |
+| `dataforge_data_json_schema_validate` | `POST /v1/data/json-schema-validate` | $0.01 | JSON Schema validator & inferrer: validates 'data' against a Draft-04/06/07/2019-09/2020-12 schema and returns structured errors (path, keyword, message, expected/actual), or infers a clean JSON Schema (types, formats, required fields, merged array-of-object shapes) from 'data' when 'schema' is omitted or inferSchema=true | `{"data":{"id":"ord_1001","customer":{"email":"alice@example.com","name":"Alice"},"items":[{"sku":"SKU-1","qty":3,"price":19.99}],"total":59.97,"currency":"USD","paid":true},"schema":{"type":"object","required":["id","total"],"properties":{"id":{"type":"string","pattern":"^ord_[0-9]+$"},"total":{"type":"number","minimum":0},"currency":{"type":"string","minLength":3,"maxLength":3},"paid":{"type":"boolean"}}}}` |
+| `dataforge_data_jwt_x509_inspect` | `POST /v1/data/jwt-x509-inspect` | $0.02 | JWT & X.509 inspector: decodes JWT header/payload, computes expiry status (expired, expiresInSeconds, issuedAt, lifetime) and runs security checks (alg none, HMAC/algorithm-confusion, missing exp/aud/iss, jku/x5u, suspicious kid, long lifetime); or parses a PEM X.509 certificate (subject, issuer, validity, daysUntilExpiry, SHA-256 fingerprint, SANs, key usage, key type/size, chain links). Stateless: tokens are never logged or stored | `{"jwt":"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRhdGFmb3JnZS1zYW1wbGUtMjAyNiJ9.eyJpc3MiOiJodHRwczovL2F1dGguZGF0YWZvcmdlLmV4YW1wbGUiLCJzdWIiOiJhZ2VudC1kZW1vLTAwMSIsImF1ZCI6Imh0dHBzOi8vYXBpLmRhdGFmb3JnZS5leGFtcGxlIiwiaWF0IjoxNzk3NTgwODA0LCJleHAiOjE3OTc1ODQ0MDQsInNjb3BlIjoiZGF0YTpyZWFkIGRhdGE6d3JpdGUiLCJyb2xlIjoiYW5hbHlzdCJ9.bQNd9lZjqAXcvsBIbjiIlRaMobOAQRG6d8-SuWjnv1HgoXiUlCt7DWR6Rb8vDCkMLmUt9NLodmM5J8Ety8XX5Q"}` |
+| `dataforge_data_cron_regex_explain` | `POST /v1/data/cron-regex-explain` | $0.02 | Cron & regex explainer: human-readable explanation of a 5-field cron expression (lists, ranges, steps, names, aliases) with the next N run times in UTC (N up to 20), and/or a token-by-token regex explanation with match results, numbered/named capture groups and a static ReDoS risk check (nested quantifiers, overlapping alternations); regex execution is sandboxed with a hard timeout | `{"cron":"*/15 9-17 * * 1-5","regex":"^(?<user>[\\w.+-]+)@(?<domain>[\\w-]+(?:\\.[\\w-]+)+)$"}` |
+| `dataforge_data_markdown_audit` | `POST /v1/data/markdown-audit` | $0.02 | Markdown audit: sanitized HTML (raw HTML escaped, javascript: URLs neutralized), table of contents with heading slugs and levels, extracted links, images and code blocks, word/sentence/syllable counts, estimated reading time, Flesch Reading Ease and Flesch-Kincaid grade, plus heading-hierarchy and SEO structure warnings with a 0-100 structure score | `{"markdown":"# Getting Started with x402\n\nx402 lets **AI agents** pay for API calls with *USDC on Base*.\n\n## How payment works\n\n1. Send a request.\n2. Receive HTTP 402.\n3. Retry with payment.\n\nRead the [x402 documentation](https://docs.x402.org)."}` |
+| `dataforge_data_dataset_quality_report` | `POST /v1/data/dataset-quality-report` | $0.50 | Dataset quality audit for CSV or JSON records (up to 10,000 rows): inferred JSON Schema, per-column profile, completeness matrix, exact and near-duplicate row detection, numeric outlier scan (IQR and z-score), consistency checks (mixed types, casing, date formats, invalid emails), PII pattern detection (emails, phones, SSN, IBAN, payment cards, IPs — masked in the report), overall 0-100 quality score with grade and prioritized cleaning recommendations | `{"csv":"order_id,region,revenue\n1001,EU,59.97\n1002,US,49.50"}` |
+| `dataforge_data_schema_diff` | `POST /v1/data/schema-diff` | $0.75 | Schema & data diff: compares 'before' and 'after' (two JSON objects/arrays, two CSV strings/record arrays, or two JSON Schemas) with added/removed/renamed-candidate fields, type changes, constraint and enum changes, breaking vs non-breaking classification, per-column null and numeric distribution drift, row-level added/removed/changed summary (keyed by id column when available) and a prioritized migration checklist | `{"before":{"id":"ord_1001","region":"EU","total":59.97,"currency":"USD","notes":"gift"},"after":{"id":"ord_1001","market":"EU","total":"59.97","currency":"USD","channel":"web"}}` |
+
+Discovery: [`/openapi.json`](https://dataforge-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://dataforge-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/dd77bd58-9d78-4070-a8b9-cefe1193b74b)
+
 ## MCP server
 
 Works with any MCP client that launches stdio servers (Claude Desktop, Cursor, and others).
@@ -161,7 +194,7 @@ cd x402-agent-tools && npm install && npm run build
 Tools exposed:
 
 - `x402_list_endpoints`: lists every endpoint, price and example input. Free, no network call.
-- One tool per endpoint (56 total across the 8 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
+- One tool per endpoint (70 total across the 10 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
 
 Environment variables:
 
