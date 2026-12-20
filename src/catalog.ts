@@ -1,5 +1,5 @@
 // Generated from the live /.well-known/x402 and /openapi.json of each service (2026-12-18).
-export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse" | "cloudpulse" | "dataforge" | "hirepulse";
+export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse" | "cloudpulse" | "dataforge" | "hirepulse" | "transcriptpulse" | "leadpulse";
 
 export interface EndpointDef {
   service: ServiceId;
@@ -78,6 +78,18 @@ export const SERVICES: Record<ServiceId, { name: string; baseUrl: string; summar
     baseUrl: "https://hirepulse-x402-api.vercel.app",
     summary: "Unified Greenhouse, Lever and Ashby job-board data: ATS detection, normalized company jobs, multi-company job search, B2B hiring signals, department breakdowns and competitor hiring comparisons.",
     x402scan: "https://hirepulse-x402-api.vercel.app/.well-known/x402",
+  },
+  transcriptpulse: {
+    name: "TranscriptPulse",
+    baseUrl: "https://transcriptpulse-x402-api.vercel.app",
+    summary: "YouTube and short-form video intelligence: video metadata, timed transcripts, hook and keyword analysis, batch metadata, channel recent-video feeds and timestamped transcript search.",
+    x402scan: "https://transcriptpulse-x402-api.vercel.app/.well-known/x402",
+  },
+  leadpulse: {
+    name: "LeadPulse",
+    baseUrl: "https://leadpulse-x402-api.vercel.app",
+    summary: "B2B company enrichment: company profiles, 50+ technology tech-stack detection, public contacts, pricing-page summaries, batch enrichment and competitor comparisons.",
+    x402scan: "https://leadpulse-x402-api.vercel.app/.well-known/x402",
   },
 };
 
@@ -2696,6 +2708,384 @@ export const ENDPOINTS: EndpointDef[] = [
         "stripe",
         "linear",
         "ramp"
+      ]
+    }
+  },
+  {
+    "service": "transcriptpulse",
+    "baseUrl": "https://transcriptpulse-x402-api.vercel.app",
+    "path": "/v1/video/metadata",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Extract YouTube video metadata: title, author, channel URL, thumbnail, duration, view count, publish date, description, tags, and available caption languages",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "default": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "description": "YouTube video URL (watch, shorts, youtu.be, embed) or 11-character video ID"
+        }
+      }
+    },
+    "example": {
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    }
+  },
+  {
+    "service": "transcriptpulse",
+    "baseUrl": "https://transcriptpulse-x402-api.vercel.app",
+    "path": "/v1/video/transcript",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Extract timed transcript segments, full clean text, word count, and caption language for any public YouTube video or Short",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "default": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "description": "YouTube video URL or 11-character video ID"
+        },
+        "lang": {
+          "type": "string",
+          "default": "en",
+          "description": "Preferred ISO 639-1 caption language code (e.g. en, es, de, fr)"
+        },
+        "include_segments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include individual timestamped segments in addition to full_text"
+        }
+      }
+    },
+    "example": {
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "lang": "en",
+      "include_segments": true
+    }
+  },
+  {
+    "service": "transcriptpulse",
+    "baseUrl": "https://transcriptpulse-x402-api.vercel.app",
+    "path": "/v1/video/analyze",
+    "method": "POST",
+    "priceUsd": 0.03,
+    "description": "Analyze a YouTube video's transcript and metadata: opening 30s hook text & signals, top keywords, reading time, speaking pace (WPM), key sentences, and chapters",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "default": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "description": "YouTube video URL or 11-character video ID"
+        },
+        "lang": {
+          "type": "string",
+          "default": "en",
+          "description": "Preferred caption language code"
+        },
+        "hook_seconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 90,
+          "description": "Opening hook window in seconds (default 30)"
+        }
+      }
+    },
+    "example": {
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "lang": "en",
+      "hook_seconds": 30
+    }
+  },
+  {
+    "service": "transcriptpulse",
+    "baseUrl": "https://transcriptpulse-x402-api.vercel.app",
+    "path": "/v1/video/batch-metadata",
+    "method": "POST",
+    "priceUsd": 0.04,
+    "description": "Extract structured metadata in parallel for up to 10 YouTube video URLs or IDs in a single API call",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "urls"
+      ],
+      "properties": {
+        "urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "default": [
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          ],
+          "description": "Up to 10 YouTube video URLs or 11-character video IDs"
+        }
+      }
+    },
+    "example": {
+      "urls": [
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      ]
+    }
+  },
+  {
+    "service": "transcriptpulse",
+    "baseUrl": "https://transcriptpulse-x402-api.vercel.app",
+    "path": "/v1/channel/recent",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Fetch a YouTube channel's recent videos (title, URL, video ID, publish date, thumbnail, summary) from a channel ID, @handle, or channel URL",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "channel"
+      ],
+      "properties": {
+        "channel": {
+          "type": "string",
+          "default": "@GoogleDevelopers",
+          "description": "YouTube channel ID (UC...), @handle, or channel URL"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25,
+          "description": "Max recent videos to return (1-25)"
+        }
+      }
+    },
+    "example": {
+      "channel": "@GoogleDevelopers",
+      "limit": 10
+    }
+  },
+  {
+    "service": "transcriptpulse",
+    "baseUrl": "https://transcriptpulse-x402-api.vercel.app",
+    "path": "/v1/video/search-transcript",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Search a YouTube video's transcript for keywords or phrases and return matching timestamped clips with direct ?t=XXs jump URLs",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "url",
+        "query"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "default": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "description": "YouTube video URL or 11-character video ID"
+        },
+        "query": {
+          "type": "string",
+          "default": "never gonna",
+          "description": "Keyword or phrase to search inside the video transcript"
+        },
+        "lang": {
+          "type": "string",
+          "default": "en",
+          "description": "Preferred caption language code"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of timestamped matches to return"
+        }
+      }
+    },
+    "example": {
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "query": "never gonna",
+      "lang": "en",
+      "limit": 10
+    }
+  },
+  {
+    "service": "leadpulse",
+    "baseUrl": "https://leadpulse-x402-api.vercel.app",
+    "path": "/v1/company/enrich",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Enrich a company domain: name, tagline, description, social profiles, public emails, key pages, favicon/OG image and tech stack summary",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "domain"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "linear.app",
+          "description": "Company domain or URL, e.g. stripe.com"
+        }
+      }
+    },
+    "example": {
+      "domain": "linear.app"
+    }
+  },
+  {
+    "service": "leadpulse",
+    "baseUrl": "https://leadpulse-x402-api.vercel.app",
+    "path": "/v1/company/tech-stack",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Detect 50+ technologies (CDN/hosting, frameworks, CMS, analytics, marketing, payments) from live HTTP headers and HTML signatures",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "domain"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "vercel.com",
+          "description": "Company domain or URL, e.g. stripe.com"
+        }
+      }
+    },
+    "example": {
+      "domain": "vercel.com"
+    }
+  },
+  {
+    "service": "leadpulse",
+    "baseUrl": "https://leadpulse-x402-api.vercel.app",
+    "path": "/v1/company/contacts",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Extract public contact emails, mailto links, social URLs and contact page URLs from the homepage, /contact and /about (max 3 pages)",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "domain"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "stripe.com",
+          "description": "Company domain or URL, e.g. stripe.com"
+        }
+      }
+    },
+    "example": {
+      "domain": "stripe.com"
+    }
+  },
+  {
+    "service": "leadpulse",
+    "baseUrl": "https://leadpulse-x402-api.vercel.app",
+    "path": "/v1/company/pricing-summary",
+    "method": "POST",
+    "priceUsd": 0.03,
+    "description": "Find a company's pricing page and extract price points, plan tiers, free tier, trial, enterprise, per-seat and billing-period signals",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "domain"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "linear.app",
+          "description": "Company domain or URL, e.g. stripe.com"
+        }
+      }
+    },
+    "example": {
+      "domain": "linear.app"
+    }
+  },
+  {
+    "service": "leadpulse",
+    "baseUrl": "https://leadpulse-x402-api.vercel.app",
+    "path": "/v1/company/batch-enrich",
+    "method": "POST",
+    "priceUsd": 0.05,
+    "description": "Enrich up to 5 company domains concurrently in one call",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "domains"
+      ],
+      "properties": {
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 5,
+          "default": [
+            "stripe.com",
+            "linear.app",
+            "vercel.com"
+          ],
+          "description": "1-5 company domains"
+        }
+      }
+    },
+    "example": {
+      "domains": [
+        "stripe.com",
+        "linear.app",
+        "vercel.com"
+      ]
+    }
+  },
+  {
+    "service": "leadpulse",
+    "baseUrl": "https://leadpulse-x402-api.vercel.app",
+    "path": "/v1/company/compare",
+    "method": "POST",
+    "priceUsd": 0.04,
+    "description": "Compare 2-4 competitor domains side by side on tech stack, social channels, pricing signals and key pages",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "domains"
+      ],
+      "properties": {
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 4,
+          "default": [
+            "linear.app",
+            "vercel.com"
+          ],
+          "description": "2-4 company domains"
+        }
+      }
+    },
+    "example": {
+      "domains": [
+        "linear.app",
+        "vercel.com"
       ]
     }
   }

@@ -2,9 +2,9 @@
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/Csababoss-ai/x402-agent-tools/badge)](https://glama.ai/mcp/servers/Csababoss-ai/x402-agent-tools)
 
-> **Browse all 11 APIs, interactive docs, free x402 tools, and live status at [rolenod.com](https://rolenod.com)** · machine-readable index for AI agents: [rolenod.com/llms.txt](https://rolenod.com/llms.txt)
+> **Browse all 13 APIs, interactive docs, free x402 tools, and live status at [rolenod.com](https://rolenod.com)** · machine-readable index for AI agents: [rolenod.com/llms.txt](https://rolenod.com/llms.txt)
 
-MCP server, CLI and TypeScript client for **11 pay-per-call x402 API baskets (76 paid endpoints)**. It exposes **77 MCP tools**: one tool per paid endpoint plus the free `x402_list_endpoints` discovery tool. Payments are **USDC on Base**, with no API keys or accounts.
+MCP server, CLI and TypeScript client for **13 pay-per-call x402 API baskets (88 paid endpoints)**. It exposes **89 MCP tools**: one tool per paid endpoint plus the free `x402_list_endpoints` discovery tool. Payments are **USDC on Base**, with no API keys or accounts.
 
 1. **AgentIntel**: https://agentintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/30b64495-85f1-464a-a3d5-aff9d864c6c4)). Web-to-Markdown, feeds/sitemaps, PDF text extraction, domain recon, SEO/GEO and AI-crawler readiness audits.
 2. **ChainPulse**: https://chainpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/95bcd522-1c71-49cd-b767-0ff0df923c5e)). Live token snapshots, DeFi yields, token security scans, wallet profiles, trending DEX pools, token due diligence and token comparisons.
@@ -17,8 +17,10 @@ MCP server, CLI and TypeScript client for **11 pay-per-call x402 API baskets (76
 9. **CloudPulse**: https://cloudpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/7ceee9cf-446e-441d-9dfd-68ee6bb01ea0)). BGP/RPKI routing validation, live TLS certificate audits, HTTP/CDN redirect tracing, SPF/DMARC/BIMI/MTA-STS email authentication audits, live cloud provider status aggregation, infrastructure resilience dossiers and benchmarks.
 10. **DataForge**: https://dataforge-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/dd77bd58-9d78-4070-a8b9-cefe1193b74b)). CSV profiling, JSON Schema validation and inference, JWT and X.509 inspection, cron and regex explanation, Markdown audits, dataset quality reports and schema/data diffs.
 11. **HirePulse**: https://hirepulse-x402-api.vercel.app ([x402 discovery](https://hirepulse-x402-api.vercel.app/.well-known/x402)). Unified Greenhouse, Lever and Ashby job-board data: ATS detection, normalized company jobs, multi-company job search, B2B hiring signals, department breakdowns and competitor hiring comparisons. Apify Actor source: https://github.com/Csababoss-ai/apify-hirepulse
+12. **TranscriptPulse**: https://transcriptpulse-x402-api.vercel.app ([x402 discovery](https://transcriptpulse-x402-api.vercel.app/.well-known/x402)). YouTube and short-form video intelligence: video metadata, timed transcripts, opening-hook and keyword analysis, batch metadata, channel recent-video feeds and timestamped transcript search. Apify Actor source: https://github.com/Csababoss-ai/apify-transcriptpulse
+13. **LeadPulse**: https://leadpulse-x402-api.vercel.app ([x402 discovery](https://leadpulse-x402-api.vercel.app/.well-known/x402)). B2B company enrichment: company profiles, 50+ technology tech-stack detection, public contacts, pricing-page summaries, batch enrichment and competitor comparisons.
 
-All 11 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
+All 13 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
 
 Registered in the Official MCP Registry as [`io.github.Csababoss-ai/x402-agent-tools`](https://registry.modelcontextprotocol.io/v0.1/servers?search=Csababoss-ai).
 
@@ -180,6 +182,32 @@ Discovery: [`/openapi.json`](https://dataforge-x402-api.vercel.app/openapi.json)
 
 Discovery: [`/openapi.json`](https://hirepulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://hirepulse-x402-api.vercel.app/.well-known/x402) · [`/llms.txt`](https://hirepulse-x402-api.vercel.app/llms.txt)
 
+### TranscriptPulse
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `transcriptpulse_video_metadata` | `POST /v1/video/metadata` | $0.01 | Extract YouTube video metadata: title, author, channel URL, thumbnail, duration, view count, publish date, description, tags, and available caption languages | `{"url":"https://www.youtube.com/watch?v=d`w4w9WgXc`"}` |
+| `transcriptpulse_video_transcript` | `POST /v1/video/transcript` | $0.02 | Extract timed transcript segments, full clean text, word count, and caption language for any public YouTube video or Short | `{"url":"https://www.youtube.com/watch?v=d`w4w9WgXc`","lang":"en","include_segments":true}` |
+| `transcriptpulse_video_analyze` | `POST /v1/video/analyze` | $0.03 | Analyze a YouTube video's transcript and metadata: opening 30s hook text & signals, top keywords, reading time, speaking pace (WPM), key sentences, and chapters | `{"url":"https://www.youtube.com/watch?v=d`w4w9WgXc`","lang":"en","hook_seconds":30}` |
+| `transcriptpulse_video_batch_metadata` | `POST /v1/video/batch-metadata` | $0.04 | Extract structured metadata in parallel for up to 10 YouTube video URLs or IDs in a single API call | `{"urls":["https://www.youtube.com/watch?v=d`w4w9WgXc`","https://www.youtube.com/watch?v=d`w4w9WgXc`"]}` |
+| `transcriptpulse_channel_recent` | `POST /v1/channel/recent` | $0.02 | Fetch a YouTube channel's recent videos (title, URL, video ID, publish date, thumbnail, summary) from a channel ID, @handle, or channel URL | `{"channel":"@GoogleDevelopers","limit":10}` |
+| `transcriptpulse_video_search_transcript` | `POST /v1/video/search-transcript` | $0.02 | Search a YouTube video's transcript for keywords or phrases and return matching timestamped clips with direct ?t=XXs jump URLs | `{"url":"https://www.youtube.com/watch?v=d`w4w9WgXc`","query":"never gonna","lang":"en","limit":10}` |
+
+Discovery: [`/openapi.json`](https://transcriptpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://transcriptpulse-x402-api.vercel.app/.well-known/x402)
+
+### LeadPulse
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `leadpulse_company_enrich` | `POST /v1/company/enrich` | $0.02 | Enrich a company domain: name, tagline, description, social profiles, public emails, key pages, favicon/OG image and tech stack summary | `{"domain":"linear.app"}` |
+| `leadpulse_company_tech_stack` | `POST /v1/company/tech-stack` | $0.02 | Detect 50+ technologies (CDN/hosting, frameworks, CMS, analytics, marketing, payments) from live HTTP headers and HTML signatures | `{"domain":"vercel.com"}` |
+| `leadpulse_company_contacts` | `POST /v1/company/contacts` | $0.02 | Extract public contact emails, mailto links, social URLs and contact page URLs from the homepage, /contact and /about (max 3 pages) | `{"domain":"stripe.com"}` |
+| `leadpulse_company_pricing_summary` | `POST /v1/company/pricing-summary` | $0.03 | Find a company's pricing page and extract price points, plan tiers, free tier, trial, enterprise, per-seat and billing-period signals | `{"domain":"linear.app"}` |
+| `leadpulse_company_batch_enrich` | `POST /v1/company/batch-enrich` | $0.05 | Enrich up to 5 company domains concurrently in one call | `{"domains":["stripe.com","linear.app","vercel.com"]}` |
+| `leadpulse_company_compare` | `POST /v1/company/compare` | $0.04 | Compare 2-4 competitor domains side by side on tech stack, social channels, pricing signals and key pages | `{"domains":["linear.app","vercel.com"]}` |
+
+Discovery: [`/openapi.json`](https://leadpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://leadpulse-x402-api.vercel.app/.well-known/x402)
+
 ## MCP server
 
 Works with any MCP client that launches stdio servers (Claude Desktop, Cursor, and others).
@@ -210,7 +238,7 @@ cd x402-agent-tools && npm install && npm run build
 Tools exposed:
 
 - `x402_list_endpoints`: lists every endpoint, price and example input. Free, no network call.
-- One tool per endpoint (76 total across the 11 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
+- One tool per endpoint (88 total across the 13 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
 
 Environment variables:
 
@@ -296,8 +324,12 @@ MIT
   - FinPulse: https://rapidapi.com/rolenod/api/finpulse
   - ChainPulse: https://rapidapi.com/rolenod/api/chainpulse
   - TrustPulse: https://rapidapi.com/rolenod/api/trustpulse
+  - GeoReach: https://rapidapi.com/rolenod/api/georeach
+  - SciIntel: https://rapidapi.com/rolenod/api/sciintel
 - **Rolenod DevTools** (10 free in-browser tools: Web-to-Markdown, Email SPF/DKIM/DMARC checker, JSON Schema validator, CSV profiler, npm audit, ATS job-board checker, MCP config builder, AI-crawler robots.txt/llms.txt checker, x402 header inspector, cron builder): https://rolenod-devtools.vercel.app
 - **HirePulse** job-board & hiring-signal API (Greenhouse/Lever/Ashby, x402): https://hirepulse-x402-api.vercel.app · Apify Actor source: https://github.com/Csababoss-ai/apify-hirepulse
+- **TranscriptPulse** YouTube transcript & video-hook API (x402): https://transcriptpulse-x402-api.vercel.app · Apify Actor source: https://github.com/Csababoss-ai/apify-transcriptpulse
+- **LeadPulse** B2B company, tech-stack & contact enrichment API (x402): https://leadpulse-x402-api.vercel.app
 - **Apify Store** (3 live Actors):
   - AgentIntel: https://apify.com/rolenod/apify-agentintel
   - DevIntel: https://apify.com/rolenod/apify-devintel
