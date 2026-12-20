@@ -2,9 +2,9 @@
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/Csababoss-ai/x402-agent-tools/badge)](https://glama.ai/mcp/servers/Csababoss-ai/x402-agent-tools)
 
-> **Browse all 10 APIs, interactive docs, free x402 tools, and live status at [rolenod.com](https://rolenod.com)** · machine-readable index for AI agents: [rolenod.com/llms.txt](https://rolenod.com/llms.txt)
+> **Browse all 11 APIs, interactive docs, free x402 tools, and live status at [rolenod.com](https://rolenod.com)** · machine-readable index for AI agents: [rolenod.com/llms.txt](https://rolenod.com/llms.txt)
 
-MCP server, CLI and TypeScript client for **10 pay-per-call x402 API baskets (70 paid endpoints)**. It exposes **71 MCP tools**: one tool per paid endpoint plus the free `x402_list_endpoints` discovery tool. Payments are **USDC on Base**, with no API keys or accounts.
+MCP server, CLI and TypeScript client for **11 pay-per-call x402 API baskets (76 paid endpoints)**. It exposes **77 MCP tools**: one tool per paid endpoint plus the free `x402_list_endpoints` discovery tool. Payments are **USDC on Base**, with no API keys or accounts.
 
 1. **AgentIntel**: https://agentintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/30b64495-85f1-464a-a3d5-aff9d864c6c4)). Web-to-Markdown, feeds/sitemaps, PDF text extraction, domain recon, SEO/GEO and AI-crawler readiness audits.
 2. **ChainPulse**: https://chainpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/95bcd522-1c71-49cd-b767-0ff0df923c5e)). Live token snapshots, DeFi yields, token security scans, wallet profiles, trending DEX pools, token due diligence and token comparisons.
@@ -16,8 +16,9 @@ MCP server, CLI and TypeScript client for **10 pay-per-call x402 API baskets (70
 8. **TrustPulse**: https://trustpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/71e97392-0a4a-47b4-a214-21a154d340dd)). GLEIF legal entity (LEI) verification, security.txt checks, privacy/tracker audits, legal and trust page discovery, transport and email security compliance, vendor compliance dossiers and vendor comparisons.
 9. **CloudPulse**: https://cloudpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/7ceee9cf-446e-441d-9dfd-68ee6bb01ea0)). BGP/RPKI routing validation, live TLS certificate audits, HTTP/CDN redirect tracing, SPF/DMARC/BIMI/MTA-STS email authentication audits, live cloud provider status aggregation, infrastructure resilience dossiers and benchmarks.
 10. **DataForge**: https://dataforge-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/dd77bd58-9d78-4070-a8b9-cefe1193b74b)). CSV profiling, JSON Schema validation and inference, JWT and X.509 inspection, cron and regex explanation, Markdown audits, dataset quality reports and schema/data diffs.
+11. **HirePulse**: https://hirepulse-x402-api.vercel.app ([x402 discovery](https://hirepulse-x402-api.vercel.app/.well-known/x402)). Unified Greenhouse, Lever and Ashby job-board data: ATS detection, normalized company jobs, multi-company job search, B2B hiring signals, department breakdowns and competitor hiring comparisons. Apify Actor source: https://github.com/Csababoss-ai/apify-hirepulse
 
-All 10 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
+All 11 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
 
 Registered in the Official MCP Registry as [`io.github.Csababoss-ai/x402-agent-tools`](https://registry.modelcontextprotocol.io/v0.1/servers?search=Csababoss-ai).
 
@@ -166,6 +167,19 @@ Discovery: [`/openapi.json`](https://cloudpulse-x402-api.vercel.app/openapi.json
 
 Discovery: [`/openapi.json`](https://dataforge-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://dataforge-x402-api.vercel.app/.well-known/x402) · [x402scan](https://www.x402scan.com/server/dd77bd58-9d78-4070-a8b9-cefe1193b74b)
 
+### HirePulse
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `hirepulse_ats_detect` | `POST /v1/ats/detect` | $0.01 | Detect which ATS (Greenhouse, Lever, or Ashby) a company uses, total open roles, and public board URL | `{"company_slug":"stripe"}` |
+| `hirepulse_jobs_company` | `POST /v1/jobs/company` | $0.02 | Fetch and normalize open jobs for a company from Greenhouse, Lever, or Ashby with keyword, remote, and limit filters | `{"company_slug":"stripe","ats":"auto","keyword":"","remote_only":false,"limit":25}` |
+| `hirepulse_jobs_search_multi` | `POST /v1/jobs/search-multi` | $0.04 | Scan multiple companies across Greenhouse, Lever, and Ashby in parallel and return unified normalized job listings | `{"companies":["stripe","figma","linear"],"keyword":"engineer","remote_only":false}` |
+| `hirepulse_hiring_signals` | `POST /v1/hiring/signals` | $0.03 | Compute B2B hiring signals for a company: total open roles, department breakdown (engineering, AI/ML, sales, marketing, ops), remote %, seniority mix, and hiring velocity | `{"company_slug":"stripe","ats":"auto"}` |
+| `hirepulse_jobs_departments` | `POST /v1/jobs/departments` | $0.02 | Return structured department and location headcount distribution for a company's open roles | `{"company_slug":"linear","ats":"auto"}` |
+| `hirepulse_jobs_compare` | `POST /v1/jobs/compare` | $0.05 | Compare open-role hiring signals, department focus, remote %, and AI/ML investment across 2-5 competitor companies side by side | `{"companies":["stripe","linear","ramp"]}` |
+
+Discovery: [`/openapi.json`](https://hirepulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://hirepulse-x402-api.vercel.app/.well-known/x402) · [`/llms.txt`](https://hirepulse-x402-api.vercel.app/llms.txt)
+
 ## MCP server
 
 Works with any MCP client that launches stdio servers (Claude Desktop, Cursor, and others).
@@ -196,7 +210,7 @@ cd x402-agent-tools && npm install && npm run build
 Tools exposed:
 
 - `x402_list_endpoints`: lists every endpoint, price and example input. Free, no network call.
-- One tool per endpoint (70 total across the 10 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
+- One tool per endpoint (76 total across the 11 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
 
 Environment variables:
 
@@ -282,6 +296,8 @@ MIT
   - FinPulse: https://rapidapi.com/rolenod/api/finpulse
   - ChainPulse: https://rapidapi.com/rolenod/api/chainpulse
   - TrustPulse: https://rapidapi.com/rolenod/api/trustpulse
+- **Rolenod DevTools** (10 free in-browser tools: Web-to-Markdown, Email SPF/DKIM/DMARC checker, JSON Schema validator, CSV profiler, npm audit, ATS job-board checker, MCP config builder, AI-crawler robots.txt/llms.txt checker, x402 header inspector, cron builder): https://rolenod-devtools.vercel.app
+- **HirePulse** job-board & hiring-signal API (Greenhouse/Lever/Ashby, x402): https://hirepulse-x402-api.vercel.app · Apify Actor source: https://github.com/Csababoss-ai/apify-hirepulse
 - **Apify Store** (3 live Actors):
   - AgentIntel: https://apify.com/rolenod/apify-agentintel
   - DevIntel: https://apify.com/rolenod/apify-devintel

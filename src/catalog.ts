@@ -1,5 +1,5 @@
 // Generated from the live /.well-known/x402 and /openapi.json of each service (2026-12-18).
-export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse" | "cloudpulse" | "dataforge";
+export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse" | "cloudpulse" | "dataforge" | "hirepulse";
 
 export interface EndpointDef {
   service: ServiceId;
@@ -72,6 +72,12 @@ export const SERVICES: Record<ServiceId, { name: string; baseUrl: string; summar
     baseUrl: "https://dataforge-x402-api.vercel.app",
     summary: "CSV profiling, JSON Schema validation and inference, JWT and X.509 inspection, cron and regex explanation, Markdown audits, dataset quality reports and schema/data diffs.",
     x402scan: "https://www.x402scan.com/server/dd77bd58-9d78-4070-a8b9-cefe1193b74b",
+  },
+  hirepulse: {
+    name: "HirePulse",
+    baseUrl: "https://hirepulse-x402-api.vercel.app",
+    summary: "Unified Greenhouse, Lever and Ashby job-board data: ATS detection, normalized company jobs, multi-company job search, B2B hiring signals, department breakdowns and competitor hiring comparisons.",
+    x402scan: "https://hirepulse-x402-api.vercel.app/.well-known/x402",
   },
 };
 
@@ -2448,6 +2454,249 @@ export const ENDPOINTS: EndpointDef[] = [
         "currency": "USD",
         "channel": "web"
       }
+    }
+  },
+  {
+    "service": "hirepulse",
+    "baseUrl": "https://hirepulse-x402-api.vercel.app",
+    "path": "/v1/ats/detect",
+    "method": "POST",
+    "priceUsd": 0.01,
+    "description": "Detect which ATS (Greenhouse, Lever, or Ashby) a company uses, total open roles, and public board URL",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "company_slug"
+      ],
+      "properties": {
+        "company_slug": {
+          "type": "string",
+          "default": "stripe",
+          "description": "Company board slug, e.g. stripe, discord, figma, linear, notion, ramp, palantir"
+        }
+      }
+    },
+    "example": {
+      "company_slug": "stripe"
+    }
+  },
+  {
+    "service": "hirepulse",
+    "baseUrl": "https://hirepulse-x402-api.vercel.app",
+    "path": "/v1/jobs/company",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Fetch and normalize open jobs for a company from Greenhouse, Lever, or Ashby with keyword, remote, and limit filters",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "company_slug"
+      ],
+      "properties": {
+        "company_slug": {
+          "type": "string",
+          "default": "stripe",
+          "description": "Company board slug"
+        },
+        "ats": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "greenhouse",
+            "lever",
+            "ashby"
+          ],
+          "default": "auto",
+          "description": "ATS provider or auto-detect"
+        },
+        "keyword": {
+          "type": "string",
+          "default": "",
+          "description": "Optional keyword filter across title, department, and location"
+        },
+        "remote_only": {
+          "type": "boolean",
+          "default": false,
+          "description": "Return only remote-eligible roles"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Max normalized job listings to return"
+        }
+      }
+    },
+    "example": {
+      "company_slug": "stripe",
+      "ats": "auto",
+      "keyword": "",
+      "remote_only": false,
+      "limit": 25
+    }
+  },
+  {
+    "service": "hirepulse",
+    "baseUrl": "https://hirepulse-x402-api.vercel.app",
+    "path": "/v1/jobs/search-multi",
+    "method": "POST",
+    "priceUsd": 0.04,
+    "description": "Scan multiple companies across Greenhouse, Lever, and Ashby in parallel and return unified normalized job listings",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "companies"
+      ],
+      "properties": {
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "stripe",
+            "figma",
+            "linear"
+          ],
+          "description": "Up to 10 company board slugs"
+        },
+        "keyword": {
+          "type": "string",
+          "default": "engineer",
+          "description": "Optional keyword filter"
+        },
+        "remote_only": {
+          "type": "boolean",
+          "default": false,
+          "description": "Filter to remote roles only"
+        },
+        "limit_per_company": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Max jobs returned per company"
+        }
+      }
+    },
+    "example": {
+      "companies": [
+        "stripe",
+        "figma",
+        "linear"
+      ],
+      "keyword": "engineer",
+      "remote_only": false
+    }
+  },
+  {
+    "service": "hirepulse",
+    "baseUrl": "https://hirepulse-x402-api.vercel.app",
+    "path": "/v1/hiring/signals",
+    "method": "POST",
+    "priceUsd": 0.03,
+    "description": "Compute B2B hiring signals for a company: total open roles, department breakdown (engineering, AI/ML, sales, marketing, ops), remote %, seniority mix, and hiring velocity",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "company_slug"
+      ],
+      "properties": {
+        "company_slug": {
+          "type": "string",
+          "default": "stripe",
+          "description": "Company board slug"
+        },
+        "ats": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "greenhouse",
+            "lever",
+            "ashby"
+          ],
+          "default": "auto",
+          "description": "ATS provider or auto-detect"
+        }
+      }
+    },
+    "example": {
+      "company_slug": "stripe",
+      "ats": "auto"
+    }
+  },
+  {
+    "service": "hirepulse",
+    "baseUrl": "https://hirepulse-x402-api.vercel.app",
+    "path": "/v1/jobs/departments",
+    "method": "POST",
+    "priceUsd": 0.02,
+    "description": "Return structured department and location headcount distribution for a company's open roles",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "company_slug"
+      ],
+      "properties": {
+        "company_slug": {
+          "type": "string",
+          "default": "linear",
+          "description": "Company board slug"
+        },
+        "ats": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "greenhouse",
+            "lever",
+            "ashby"
+          ],
+          "default": "auto",
+          "description": "ATS provider or auto-detect"
+        }
+      }
+    },
+    "example": {
+      "company_slug": "linear",
+      "ats": "auto"
+    }
+  },
+  {
+    "service": "hirepulse",
+    "baseUrl": "https://hirepulse-x402-api.vercel.app",
+    "path": "/v1/jobs/compare",
+    "method": "POST",
+    "priceUsd": 0.05,
+    "description": "Compare open-role hiring signals, department focus, remote %, and AI/ML investment across 2-5 competitor companies side by side",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "companies"
+      ],
+      "properties": {
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 5,
+          "default": [
+            "stripe",
+            "linear",
+            "ramp"
+          ],
+          "description": "2 to 5 company board slugs to compare"
+        }
+      }
+    },
+    "example": {
+      "companies": [
+        "stripe",
+        "linear",
+        "ramp"
+      ]
     }
   }
 ];

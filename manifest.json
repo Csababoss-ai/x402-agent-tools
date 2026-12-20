@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "x402-agent-tools",
   "display_name": "x402 Agent Tools",
-  "version": "0.3.0",
-  "description": "MCP server for 70 pay-per-call x402 endpoints across 10 API baskets: AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge, TrustPulse, CloudPulse and DataForge (USDC on Base). Hub: https://rolenod.com",
-  "long_description": "Stdio MCP server exposing one tool per endpoint of 10 x402 v2 APIs (70 paid tools): AgentIntel (web, domain, PDF, feed and SEO/GEO intelligence), ChainPulse (crypto, DeFi, token security and wallets), DevIntel (npm/PyPI, CVE, GitHub and subdomain intelligence), FinPulse (stocks, FX, SEC filings and macro), GeoReach (email verification, weather, IP, country and lead enrichment), SciIntel (arXiv, PubMed, DOI, Wikipedia and research reviews), MediaForge (QR codes, SVG charts, OG cards and dashboards), TrustPulse (LEI, security.txt, privacy and vendor compliance), CloudPulse (BGP/RPKI, TLS, HTTP/CDN, email auth and cloud status) and DataForge (CSV profiling, JSON Schema, JWT/X.509, cron/regex and Markdown audits), plus a free x402_list_endpoints tool. Browse all APIs at https://rolenod.com. Paid calls are signed only when EVM_PRIVATE_KEY is set and the price is within X402_MAX_PRICE_USD.",
+  "version": "0.4.0",
+  "description": "MCP server for 76 pay-per-call x402 endpoints across 11 API baskets: AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge, TrustPulse, CloudPulse, DataForge and HirePulse (USDC on Base). Hub: https://rolenod.com",
+  "long_description": "Stdio MCP server exposing one tool per endpoint of 11 x402 v2 APIs (76 paid tools): AgentIntel (web, domain, PDF, feed and SEO/GEO intelligence), ChainPulse (crypto, DeFi, token security and wallets), DevIntel (npm/PyPI, CVE, GitHub and subdomain intelligence), FinPulse (stocks, FX, SEC filings and macro), GeoReach (email verification, weather, IP, country and lead enrichment), SciIntel (arXiv, PubMed, DOI, Wikipedia and research reviews), MediaForge (QR codes, SVG charts, OG cards and dashboards), TrustPulse (LEI, security.txt, privacy and vendor compliance), CloudPulse (BGP/RPKI, TLS, HTTP/CDN, email auth and cloud status) and DataForge (CSV profiling, JSON Schema, JWT/X.509, cron/regex and Markdown audits), plus a free x402_list_endpoints tool. Browse all APIs at https://rolenod.com. Paid calls are signed only when EVM_PRIVATE_KEY is set and the price is within X402_MAX_PRICE_USD.",
   "author": {
     "name": "Csababoss-ai",
     "url": "https://github.com/Csababoss-ai"
