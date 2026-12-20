@@ -1,0 +1,22 @@
+# Smithery configuration: https://smithery.ai/docs
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      evmPrivateKey:
+        type: string
+        description: "Optional. Base wallet private key used to pay x402 calls in USDC. Without it, tools return the 402 payment requirements (free discovery mode)."
+      maxPriceUsd:
+        type: number
+        description: "Optional. Maximum USD price allowed per call."
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['dist/mcp.js'],
+      env: Object.assign({},
+        config.evmPrivateKey ? { EVM_PRIVATE_KEY: config.evmPrivateKey } : {},
+        config.maxPriceUsd ? { X402_MAX_PRICE_USD: String(config.maxPriceUsd) } : {})
+    })
+  exampleConfig: {}
