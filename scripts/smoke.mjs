@@ -1,4 +1,4 @@
-// Smoke test: spawns the stdio MCP server, checks list_tools (88 paid + 1 free), catalog vs live openapi.json.
+// Smoke test: spawns the stdio MCP server, checks list_tools (99 paid + 1 free), catalog vs live openapi.json.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { ENDPOINTS, SERVICES, toolName } from "../dist/catalog.js";
@@ -13,18 +13,18 @@ const transport = new StdioClientTransport({ command: process.execPath, args: [n
 const client = new Client({ name: "smoke", version: "0.0.0" });
 await client.connect(transport);
 const info = client.getServerVersion();
-check(info?.version === "0.5.0", `server version ${info?.version}`);
+check(info?.version === "1.0.0", `server version ${info?.version}`);
 const { tools } = await client.listTools();
 const names = tools.map((t) => t.name);
 const paid = names.filter((n) => n !== "x402_list_endpoints");
 check(names.includes("x402_list_endpoints"), "free x402_list_endpoints missing");
-check(paid.length === 88, `paid tools = ${paid.length}`);
+check(paid.length === 99, `paid tools = ${paid.length}`);
 check(new Set(names).size === names.length, "duplicate tool names");
-check(Object.keys(SERVICES).length === 13, `services = ${Object.keys(SERVICES).length}`);
-check(ENDPOINTS.length === 88, `catalog endpoints = ${ENDPOINTS.length}`);
+check(Object.keys(SERVICES).length === 15, `services = ${Object.keys(SERVICES).length}`);
+check(ENDPOINTS.length === 99, `catalog endpoints = ${ENDPOINTS.length}`);
 const byService = {};
 for (const e of ENDPOINTS) byService[e.service] = (byService[e.service] ?? 0) + 1;
-for (const [s, n] of Object.entries(byService)) check(n === (["hirepulse","transcriptpulse","leadpulse"].includes(s) ? 6 : 7), `${s} has ${n} endpoints`);
+for (const [s, n] of Object.entries(byService)) check(n === (({hirepulse:6,transcriptpulse:6,leadpulse:6,shoppulse:6,searchpulse:5})[s] ?? 7), `${s} has ${n} endpoints`);
 
 // schemas: every property of the endpoint input schema is exposed on the tool, plus quote_only
 const toolMap = new Map(tools.map((t) => [t.name, t]));
@@ -41,7 +41,7 @@ for (const e of ENDPOINTS) {
 
 const list = await client.callTool({ name: "x402_list_endpoints", arguments: {} });
 const payload = JSON.parse(list.content[0].text);
-check(payload.endpoints.length === 88, `list tool returned ${payload.endpoints.length}`);
+check(payload.endpoints.length === 99, `list tool returned ${payload.endpoints.length}`);
 check(payload.walletConfigured === false, "wallet should not be configured in smoke test");
 const listTp = await client.callTool({ name: "x402_list_endpoints", arguments: { service: "dataforge" } });
 check(JSON.parse(listTp.content[0].text).endpoints.length === 7, "service filter dataforge");

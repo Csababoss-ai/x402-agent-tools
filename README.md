@@ -2,9 +2,9 @@
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/Csababoss-ai/x402-agent-tools/badge)](https://glama.ai/mcp/servers/Csababoss-ai/x402-agent-tools)
 
-> **Browse all 13 APIs, interactive docs, free x402 tools, and live status at [rolenod.com](https://rolenod.com)** · machine-readable index for AI agents: [rolenod.com/llms.txt](https://rolenod.com/llms.txt)
+> **Browse all 15 APIs, interactive docs, free x402 tools, and live status at [rolenod.com](https://rolenod.com)** · machine-readable index for AI agents: [rolenod.com/llms.txt](https://rolenod.com/llms.txt)
 
-MCP server, CLI and TypeScript client for **13 pay-per-call x402 API baskets (88 paid endpoints)**. It exposes **89 MCP tools**: one tool per paid endpoint plus the free `x402_list_endpoints` discovery tool. Payments are **USDC on Base**, with no API keys or accounts.
+MCP server, CLI and TypeScript client for **15 pay-per-call x402 API baskets (99 paid endpoints)**. It exposes **100 MCP tools**: one tool per paid endpoint plus the free `x402_list_endpoints` discovery tool. Payments are **USDC on Base**, with no API keys or accounts.
 
 1. **AgentIntel**: https://agentintel-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/30b64495-85f1-464a-a3d5-aff9d864c6c4)). Web-to-Markdown, feeds/sitemaps, PDF text extraction, domain recon, SEO/GEO and AI-crawler readiness audits.
 2. **ChainPulse**: https://chainpulse-x402-api.vercel.app ([x402scan listing](https://www.x402scan.com/server/95bcd522-1c71-49cd-b767-0ff0df923c5e)). Live token snapshots, DeFi yields, token security scans, wallet profiles, trending DEX pools, token due diligence and token comparisons.
@@ -19,8 +19,10 @@ MCP server, CLI and TypeScript client for **13 pay-per-call x402 API baskets (88
 11. **HirePulse**: https://hirepulse-x402-api.vercel.app ([x402 discovery](https://hirepulse-x402-api.vercel.app/.well-known/x402)). Unified Greenhouse, Lever and Ashby job-board data: ATS detection, normalized company jobs, multi-company job search, B2B hiring signals, department breakdowns and competitor hiring comparisons. Apify Actor source: https://github.com/Csababoss-ai/apify-hirepulse
 12. **TranscriptPulse**: https://transcriptpulse-x402-api.vercel.app ([x402 discovery](https://transcriptpulse-x402-api.vercel.app/.well-known/x402)). YouTube and short-form video intelligence: video metadata, timed transcripts, opening-hook and keyword analysis, batch metadata, channel recent-video feeds and timestamped transcript search. Apify Actor source: https://github.com/Csababoss-ai/apify-transcriptpulse
 13. **LeadPulse**: https://leadpulse-x402-api.vercel.app ([x402 discovery](https://leadpulse-x402-api.vercel.app/.well-known/x402)). B2B company enrichment: company profiles, 50+ technology tech-stack detection, public contacts, pricing-page summaries, batch enrichment and competitor comparisons.
+14. **ShopPulse**: https://shoppulse-x402-api.vercel.app ([x402 discovery](https://shoppulse-x402-api.vercel.app/.well-known/x402)). E-commerce intelligence: store platform detection (Shopify, WooCommerce, BigCommerce, Magento...), live Shopify product catalogs and collections, JSON-LD product extraction, price/discount analytics and store comparisons.
+15. **SearchPulse**: https://searchpulse-x402-api.vercel.app ([x402 discovery](https://searchpulse-x402-api.vercel.app/.well-known/x402)). SEO & GEO audits: full on-page SEO audit, AI-search (GEO) readiness, sitemap analysis, internal/external link audits and side-by-side SEO comparisons.
 
-All 13 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
+All 15 APIs use **x402 v2** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` headers), scheme `exact`, **USDC on Base** (`eip155:8453`). No API keys or accounts. Prices are **$0.01 to $0.75 per call**.
 
 Registered in the Official MCP Registry as [`io.github.Csababoss-ai/x402-agent-tools`](https://registry.modelcontextprotocol.io/v0.1/servers?search=Csababoss-ai).
 
@@ -208,6 +210,31 @@ Discovery: [`/openapi.json`](https://transcriptpulse-x402-api.vercel.app/openapi
 
 Discovery: [`/openapi.json`](https://leadpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://leadpulse-x402-api.vercel.app/.well-known/x402)
 
+### ShopPulse
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `shoppulse_store_detect` | `POST /v1/store/detect` | $0.01 | Detect e-commerce platform (Shopify, WooCommerce, BigCommerce, Magento, Squarespace, Webflow, Custom), currency signals, sitemap URLs, and store title/description | `{"domain":"allbirds.com"}` |
+| `shoppulse_shopify_products` | `POST /v1/shopify/products` | $0.02 | Fetch live public /products.json catalog from any Shopify store with prices, compare-at discounts, variants, availability, tags, vendors, and pagination | `{"domain":"allbirds.com","limit":25,"page":1}` |
+| `shoppulse_product_extract` | `POST /v1/product/extract` | $0.02 | Extract structured product metadata (JSON-LD Product/Offer, OpenGraph, Twitter, price, currency, availability, brand, SKU, rating, images) from any product URL | `{"url":"https://www.allbirds.com/products/womens-featherbed-insole-dasher-nz"}` |
+| `shoppulse_store_collections` | `POST /v1/store/collections` | $0.02 | Fetch public /collections.json category list from a Shopify store including title, handle, products_count, description, and updated_at | `{"domain":"allbirds.com","limit":50,"page":1}` |
+| `shoppulse_store_price_stats` | `POST /v1/store/price-stats` | $0.03 | Analyze a Shopify store catalog to compute total products/variants, min/max/average/median price, discount rate, out-of-stock rate, top vendors, and top tags | `{"domain":"allbirds.com","limit":100}` |
+| `shoppulse_store_compare` | `POST /v1/store/compare` | $0.04 | Compare 2-3 Shopify stores side-by-side on product count, price range, average/median price, discount rate, out-of-stock rate, and top categories | `{"domains":["allbirds.com","kith.com"],"limit":50}` |
+
+Discovery: [`/openapi.json`](https://shoppulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://shoppulse-x402-api.vercel.app/.well-known/x402)
+
+### SearchPulse
+
+| MCP tool | Endpoint | Price | What it returns | Example body |
+| --- | --- | --- | --- | --- |
+| `searchpulse_seo_audit` | `POST /v1/seo/audit` | $0.02 | Full on-page SEO audit: title/meta length, canonical, viewport/lang/robots, H1-H3 hierarchy, word count, image alt coverage, OpenGraph/Twitter, JSON-LD types, 0-100 score and prioritized fixes | `{"url":"vercel.com"}` |
+| `searchpulse_geo_readiness` | `POST /v1/geo/readiness` | $0.02 | AI-search (GEO) readiness: robots.txt allow/block for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, llms.txt presence & links, JSON-LD, 0-100 score, A-F grade and recommendations | `{"url":"rolenod-devtools.vercel.app"}` |
+| `searchpulse_seo_sitemap` | `POST /v1/seo/sitemap` | $0.02 | Discover and parse sitemap.xml (via robots.txt or /sitemap.xml, sitemap index up to 5 children): URL count, sample URLs, lastmod freshness, top path segments | `{"url":"vercel.com"}` |
+| `searchpulse_seo_links` | `POST /v1/seo/links` | $0.02 | Extract page links: internal vs external, nofollow/sponsored/ugc ratios, anchor text summary, and HTTP status check of up to 10 sampled links to find broken links | `{"url":"vercel.com","checkStatus":true}` |
+| `searchpulse_seo_compare` | `POST /v1/seo/compare` | $0.04 | Side-by-side SEO & GEO benchmark of 2-4 competitor URLs: scores, title/meta quality, schema types, AI-crawler access, llms.txt and winner per metric | `{"urls":["vercel.com","linear.app"]}` |
+
+Discovery: [`/openapi.json`](https://searchpulse-x402-api.vercel.app/openapi.json) · [`/.well-known/x402`](https://searchpulse-x402-api.vercel.app/.well-known/x402)
+
 ## MCP server
 
 Works with any MCP client that launches stdio servers (Claude Desktop, Cursor, and others).
@@ -238,7 +265,7 @@ cd x402-agent-tools && npm install && npm run build
 Tools exposed:
 
 - `x402_list_endpoints`: lists every endpoint, price and example input. Free, no network call.
-- One tool per endpoint (88 total across the 13 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
+- One tool per endpoint (99 total across the 15 baskets, names in the tables above). Each takes the endpoint's JSON body fields plus an optional `quote_only` boolean.
 
 Environment variables:
 
@@ -326,13 +353,19 @@ MIT
   - TrustPulse: https://rapidapi.com/rolenod/api/trustpulse
   - GeoReach: https://rapidapi.com/rolenod/api/georeach
   - SciIntel: https://rapidapi.com/rolenod/api/sciintel
+  - MediaForge: https://rapidapi.com/rolenod/api/mediaforge
+  - CloudPulse: https://rapidapi.com/rolenod/api/cloudpulse
 - **Rolenod DevTools** (10 free in-browser tools: Web-to-Markdown, Email SPF/DKIM/DMARC checker, JSON Schema validator, CSV profiler, npm audit, ATS job-board checker, MCP config builder, AI-crawler robots.txt/llms.txt checker, x402 header inspector, cron builder): https://rolenod-devtools.vercel.app
 - **HirePulse** job-board & hiring-signal API (Greenhouse/Lever/Ashby, x402): https://hirepulse-x402-api.vercel.app · Apify Actor source: https://github.com/Csababoss-ai/apify-hirepulse
 - **TranscriptPulse** YouTube transcript & video-hook API (x402): https://transcriptpulse-x402-api.vercel.app · Apify Actor source: https://github.com/Csababoss-ai/apify-transcriptpulse
 - **LeadPulse** B2B company, tech-stack & contact enrichment API (x402): https://leadpulse-x402-api.vercel.app
-- **Apify Store** (3 live Actors):
+- **Apify Store** (5 live Actors):
   - AgentIntel: https://apify.com/rolenod/apify-agentintel
   - DevIntel: https://apify.com/rolenod/apify-devintel
   - DataForge: https://apify.com/rolenod/apify-dataforge
+  - HirePulse: https://apify.com/rolenod/apify-hirepulse
+  - TranscriptPulse: https://apify.com/rolenod/apify-transcriptpulse
 - **Direct x402 pay-per-call** ($0.01–$0.75 USDC on Base): https://rolenod.com
+- **ShopPulse** e-commerce API (x402): https://shoppulse-x402-api.vercel.app
+- **SearchPulse** SEO/GEO audit API (x402): https://searchpulse-x402-api.vercel.app
 - **x402 + MCP Monetization Starter Kit** ($19 Instant Download): https://x402-starter-kit-fawn.vercel.app

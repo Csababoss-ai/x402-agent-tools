@@ -1,5 +1,5 @@
 // Generated from the live /.well-known/x402 and /openapi.json of each service (2026-12-18).
-export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse" | "cloudpulse" | "dataforge" | "hirepulse" | "transcriptpulse" | "leadpulse";
+export type ServiceId = "agentintel" | "chainpulse" | "devintel" | "finpulse" | "georeach" | "sciintel" | "mediaforge" | "trustpulse" | "cloudpulse" | "dataforge" | "hirepulse" | "transcriptpulse" | "leadpulse" | "shoppulse" | "searchpulse";
 
 export interface EndpointDef {
   service: ServiceId;
@@ -90,6 +90,18 @@ export const SERVICES: Record<ServiceId, { name: string; baseUrl: string; summar
     baseUrl: "https://leadpulse-x402-api.vercel.app",
     summary: "B2B company enrichment: company profiles, 50+ technology tech-stack detection, public contacts, pricing-page summaries, batch enrichment and competitor comparisons.",
     x402scan: "https://leadpulse-x402-api.vercel.app/.well-known/x402",
+  },
+  shoppulse: {
+    name: "ShopPulse",
+    baseUrl: "https://shoppulse-x402-api.vercel.app",
+    summary: "E-commerce intelligence: store platform detection, live Shopify product catalogs and collections, JSON-LD product extraction, price/discount stats and store comparisons.",
+    x402scan: "https://shoppulse-x402-api.vercel.app/.well-known/x402",
+  },
+  searchpulse: {
+    name: "SearchPulse",
+    baseUrl: "https://searchpulse-x402-api.vercel.app",
+    summary: "SEO & GEO audits: on-page SEO audit, AI-search (GEO) readiness, sitemap analysis, link audits and side-by-side SEO comparisons.",
+    x402scan: "https://searchpulse-x402-api.vercel.app/.well-known/x402",
   },
 };
 
@@ -3088,7 +3100,342 @@ export const ENDPOINTS: EndpointDef[] = [
         "vercel.com"
       ]
     }
-  }
+  },
+    {
+      "service": "shoppulse",
+      "baseUrl": "https://shoppulse-x402-api.vercel.app",
+      "path": "/v1/store/detect",
+      "method": "POST",
+      "priceUsd": 0.01,
+      "description": "Detect e-commerce platform (Shopify, WooCommerce, BigCommerce, Magento, Squarespace, Webflow, Custom), currency signals, sitemap URLs, and store title/description",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "default": "allbirds.com",
+            "description": "Store domain or URL, e.g. allbirds.com"
+          }
+        }
+      },
+      "example": {
+        "domain": "allbirds.com"
+      }
+    },
+    {
+      "service": "shoppulse",
+      "baseUrl": "https://shoppulse-x402-api.vercel.app",
+      "path": "/v1/shopify/products",
+      "method": "POST",
+      "priceUsd": 0.02,
+      "description": "Fetch live public /products.json catalog from any Shopify store with prices, compare-at discounts, variants, availability, tags, vendors, and pagination",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "default": "allbirds.com",
+            "description": "Shopify store domain or URL"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 250,
+            "default": 25,
+            "description": "Products per page (1-250)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 1,
+            "description": "Page number (1-50)"
+          },
+          "collection": {
+            "type": "string",
+            "description": "Optional collection handle to scope products to /collections/<handle>/products.json"
+          }
+        }
+      },
+      "example": {
+        "domain": "allbirds.com",
+        "limit": 25,
+        "page": 1
+      }
+    },
+    {
+      "service": "shoppulse",
+      "baseUrl": "https://shoppulse-x402-api.vercel.app",
+      "path": "/v1/product/extract",
+      "method": "POST",
+      "priceUsd": 0.02,
+      "description": "Extract structured product metadata (JSON-LD Product/Offer, OpenGraph, Twitter, price, currency, availability, brand, SKU, rating, images) from any product URL",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "default": "https://www.allbirds.com/products/womens-featherbed-insole-dasher-nz",
+            "description": "Full public product page URL"
+          }
+        }
+      },
+      "example": {
+        "url": "https://www.allbirds.com/products/womens-featherbed-insole-dasher-nz"
+      }
+    },
+    {
+      "service": "shoppulse",
+      "baseUrl": "https://shoppulse-x402-api.vercel.app",
+      "path": "/v1/store/collections",
+      "method": "POST",
+      "priceUsd": 0.02,
+      "description": "Fetch public /collections.json category list from a Shopify store including title, handle, products_count, description, and updated_at",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "default": "allbirds.com",
+            "description": "Shopify store domain or URL"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 250,
+            "default": 50,
+            "description": "Collections per page (1-250)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 1,
+            "description": "Page number (1-50)"
+          }
+        }
+      },
+      "example": {
+        "domain": "allbirds.com",
+        "limit": 50,
+        "page": 1
+      }
+    },
+    {
+      "service": "shoppulse",
+      "baseUrl": "https://shoppulse-x402-api.vercel.app",
+      "path": "/v1/store/price-stats",
+      "method": "POST",
+      "priceUsd": 0.03,
+      "description": "Analyze a Shopify store catalog to compute total products/variants, min/max/average/median price, discount rate, out-of-stock rate, top vendors, and top tags",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "default": "allbirds.com",
+            "description": "Shopify store domain or URL"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 250,
+            "default": 100,
+            "description": "Number of products to sample (1-250)"
+          }
+        }
+      },
+      "example": {
+        "domain": "allbirds.com",
+        "limit": 100
+      }
+    },
+    {
+      "service": "shoppulse",
+      "baseUrl": "https://shoppulse-x402-api.vercel.app",
+      "path": "/v1/store/compare",
+      "method": "POST",
+      "priceUsd": 0.04,
+      "description": "Compare 2-3 Shopify stores side-by-side on product count, price range, average/median price, discount rate, out-of-stock rate, and top categories",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domains"
+        ],
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3,
+            "default": [
+              "allbirds.com",
+              "kith.com"
+            ],
+            "description": "2-3 Shopify store domains to compare"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 250,
+            "default": 50,
+            "description": "Products to sample per store (1-250)"
+          }
+        }
+      },
+      "example": {
+        "domains": [
+          "allbirds.com",
+          "kith.com"
+        ],
+        "limit": 50
+      }
+    },
+    {
+      "service": "searchpulse",
+      "baseUrl": "https://searchpulse-x402-api.vercel.app",
+      "path": "/v1/seo/audit",
+      "method": "POST",
+      "priceUsd": 0.02,
+      "description": "Full on-page SEO audit: title/meta length, canonical, viewport/lang/robots, H1-H3 hierarchy, word count, image alt coverage, OpenGraph/Twitter, JSON-LD types, 0-100 score and prioritized fixes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "default": "vercel.com",
+            "description": "Page URL or domain, e.g. vercel.com"
+          }
+        }
+      },
+      "example": {
+        "url": "vercel.com"
+      }
+    },
+    {
+      "service": "searchpulse",
+      "baseUrl": "https://searchpulse-x402-api.vercel.app",
+      "path": "/v1/geo/readiness",
+      "method": "POST",
+      "priceUsd": 0.02,
+      "description": "AI-search (GEO) readiness: robots.txt allow/block for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, llms.txt presence & links, JSON-LD, 0-100 score, A-F grade and recommendations",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "default": "rolenod-devtools.vercel.app",
+            "description": "Page URL or domain, e.g. vercel.com"
+          }
+        }
+      },
+      "example": {
+        "url": "rolenod-devtools.vercel.app"
+      }
+    },
+    {
+      "service": "searchpulse",
+      "baseUrl": "https://searchpulse-x402-api.vercel.app",
+      "path": "/v1/seo/sitemap",
+      "method": "POST",
+      "priceUsd": 0.02,
+      "description": "Discover and parse sitemap.xml (via robots.txt or /sitemap.xml, sitemap index up to 5 children): URL count, sample URLs, lastmod freshness, top path segments",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "default": "vercel.com",
+            "description": "Page URL or domain, e.g. vercel.com"
+          }
+        }
+      },
+      "example": {
+        "url": "vercel.com"
+      }
+    },
+    {
+      "service": "searchpulse",
+      "baseUrl": "https://searchpulse-x402-api.vercel.app",
+      "path": "/v1/seo/links",
+      "method": "POST",
+      "priceUsd": 0.02,
+      "description": "Extract page links: internal vs external, nofollow/sponsored/ugc ratios, anchor text summary, and HTTP status check of up to 10 sampled links to find broken links",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "default": "vercel.com",
+            "description": "Page URL or domain, e.g. vercel.com"
+          },
+          "checkStatus": {
+            "type": "boolean",
+            "default": true,
+            "description": "Check HTTP status of up to 10 sampled links"
+          },
+          "maxCheck": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 10
+          }
+        }
+      },
+      "example": {
+        "url": "vercel.com",
+        "checkStatus": true
+      }
+    },
+    {
+      "service": "searchpulse",
+      "baseUrl": "https://searchpulse-x402-api.vercel.app",
+      "path": "/v1/seo/compare",
+      "method": "POST",
+      "priceUsd": 0.04,
+      "description": "Side-by-side SEO & GEO benchmark of 2-4 competitor URLs: scores, title/meta quality, schema types, AI-crawler access, llms.txt and winner per metric",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 4,
+            "default": [
+              "vercel.com",
+              "linear.app"
+            ],
+            "description": "2-4 URLs or domains"
+          }
+        }
+      },
+      "example": {
+        "urls": [
+          "vercel.com",
+          "linear.app"
+        ]
+      }
+    }
 ];
 
 /** MCP tool name for an endpoint, e.g. agentintel_web_markdown. */
