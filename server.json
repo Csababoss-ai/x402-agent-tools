@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Csababoss-ai/x402-agent-tools",
   "title": "x402 Agent Tools",
-  "description": "MCP server, CLI and client for 100 MCP tools: 99 x402 endpoints in 15 API baskets. https://rolenod.com",
+  "description": "100 MCP tools: 99 pay-per-call x402 endpoints across 15 APIs (USDC on Base). https://rolenod.com",
   "repository": {
     "url": "https://github.com/Csababoss-ai/x402-agent-tools",
     "source": "github"
