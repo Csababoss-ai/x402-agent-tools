@@ -279,6 +279,12 @@ MIT
   - AgentIntel: https://rapidapi.com/rolenod/api/agentintel
   - DevIntel: https://rapidapi.com/rolenod/api/devintel
   - DataForge: https://rapidapi.com/rolenod/api/dataforge5
-- **Apify Store:** https://apify.com/rolenod/apify-agentintel
+  - FinPulse: https://rapidapi.com/rolenod/api/finpulse
+  - ChainPulse: https://rapidapi.com/rolenod/api/chainpulse
+  - TrustPulse: https://rapidapi.com/rolenod/api/trustpulse
+- **Apify Store** (3 live Actors):
+  - AgentIntel: https://apify.com/rolenod/apify-agentintel
+  - DevIntel: https://apify.com/rolenod/apify-devintel
+  - DataForge: https://apify.com/rolenod/apify-dataforge
 - **Direct x402 pay-per-call** ($0.01–$0.75 USDC on Base): https://rolenod.com
-- **x402 + MCP Monetization Starter Kit** ($19/$29): https://x402-starter-kit-fawn.vercel.app
+- **x402 + MCP Monetization Starter Kit** ($19 Instant Download): https://x402-starter-kit-fawn.vercel.app
