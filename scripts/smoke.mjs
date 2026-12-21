@@ -18,10 +18,10 @@ const { tools } = await client.listTools();
 const names = tools.map((t) => t.name);
 const paid = names.filter((n) => n !== "x402_list_endpoints");
 check(names.includes("x402_list_endpoints"), "free x402_list_endpoints missing");
-check(paid.length === 99, `paid tools = ${paid.length}`);
+check(paid.length === 102, `paid tools = ${paid.length}`);
 check(new Set(names).size === names.length, "duplicate tool names");
 check(Object.keys(SERVICES).length === 15, `services = ${Object.keys(SERVICES).length}`);
-check(ENDPOINTS.length === 99, `catalog endpoints = ${ENDPOINTS.length}`);
+check(ENDPOINTS.length === 102, `catalog endpoints = ${ENDPOINTS.length}`);
 const byService = {};
 for (const e of ENDPOINTS) byService[e.service] = (byService[e.service] ?? 0) + 1;
 for (const [s, n] of Object.entries(byService)) check(n === (({hirepulse:6,transcriptpulse:6,leadpulse:6,shoppulse:6,searchpulse:5})[s] ?? 7), `${s} has ${n} endpoints`);
@@ -41,10 +41,10 @@ for (const e of ENDPOINTS) {
 
 const list = await client.callTool({ name: "x402_list_endpoints", arguments: {} });
 const payload = JSON.parse(list.content[0].text);
-check(payload.endpoints.length === 99, `list tool returned ${payload.endpoints.length}`);
+check(payload.endpoints.length === 102, `list tool returned ${payload.endpoints.length}`);
 check(payload.walletConfigured === false, "wallet should not be configured in smoke test");
 const listTp = await client.callTool({ name: "x402_list_endpoints", arguments: { service: "dataforge" } });
-check(JSON.parse(listTp.content[0].text).endpoints.length === 7, "service filter dataforge");
+check(JSON.parse(listTp.content[0].text).endpoints.length === 10, "service filter dataforge");
 
 // quote_only call through MCP for one endpoint per basket (unpaid, no payment signed)
 const quoteStatuses = [];

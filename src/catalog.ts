@@ -2481,6 +2481,63 @@ export const ENDPOINTS: EndpointDef[] = [
     }
   },
   {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/pii-compliance-audit",
+    "method": "POST",
+    "priceUsd": 1,
+    "description": "Deep PII, secret & regulatory compliance audit (GDPR, CCPA, HIPAA Safe Harbor, PCI-DSS, SOC2) for CSV/JSON datasets up to 10,000 rows: detects 16 PII/credential classes, evaluates quasi-identifier k-anonymity risk, scores compliance readiness 0-100, and returns remediation policies, redaction spec and sanitized dataset preview",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "csv": { "type": "string", "description": "CSV text (omit to use built-in sample)" },
+        "records": { "type": "array", "items": { "type": "object" }, "description": "JSON array of row objects (max 10,000)" },
+        "mode": { "type": "string", "enum": ["mask", "hash", "drop_pii_columns"], "default": "mask" },
+        "salt": { "type": "string", "description": "Optional salt for deterministic SHA-256 pseudonymization" },
+        "previewRows": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10 }
+      }
+    },
+    "example": { "mode": "mask", "previewRows": 5 }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/dataset-reconcile",
+    "method": "POST",
+    "priceUsd": 1.25,
+    "description": "Multi-table dataset & financial ledger reconciliation for two CSV/JSON datasets (up to 10,000 rows each): auto-detects join keys, classifies exact matches, value discrepancies with numeric deltas & % variance, orphans, duplicate keys, fuzzy entity-resolution candidates, column numeric totals and prioritized exception queue",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "source": { "description": "Source CSV string or array of row objects" },
+        "target": { "description": "Target CSV string or array of row objects" },
+        "keyColumns": { "type": "array", "items": { "type": "string" } },
+        "amountColumns": { "type": "array", "items": { "type": "string" } },
+        "numericTolerance": { "type": "number", "default": 0.001 },
+        "fuzzyThreshold": { "type": "number", "minimum": 0.4, "maximum": 0.99, "default": 0.72 }
+      }
+    },
+    "example": { "numericTolerance": 0.01 }
+  },
+  {
+    "service": "dataforge",
+    "baseUrl": "https://dataforge-x402-api.vercel.app",
+    "path": "/v1/data/ml-readiness-dossier",
+    "method": "POST",
+    "priceUsd": 1.5,
+    "description": "Comprehensive ML & analytics readiness dossier for CSV/JSON datasets (up to 10,000 rows): target & task inference, class imbalance, target-leakage & collinearity hazards, Pearson/Spearman correlation matrix, skewness/kurtosis, co-missingness, per-feature engineering recipes, 0-100 ML Readiness Score, PostgreSQL DDL and scikit-learn ColumnTransformer pipeline code",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "csv": { "type": "string", "description": "CSV text (omit to use built-in sample)" },
+        "records": { "type": "array", "items": { "type": "object" }, "description": "JSON array of row objects (max 10,000)" },
+        "targetColumn": { "type": "string", "description": "Optional target column (auto-inferred if omitted)" },
+        "tableName": { "type": "string", "default": "dataset_table" }
+      }
+    },
+    "example": { "tableName": "customer_churn" }
+  },
+  {
     "service": "hirepulse",
     "baseUrl": "https://hirepulse-x402-api.vercel.app",
     "path": "/v1/ats/detect",

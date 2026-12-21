@@ -1,7 +1,7 @@
 {
   "name": "x402-agent-tools",
   "version": "1.0.0",
-  "description": "MCP server, CLI and TypeScript client for 15 x402 API baskets (99 pay-per-call endpoints, USDC on Base): AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge, TrustPulse, CloudPulse, DataForge, HirePulse, TranscriptPulse LeadPulse, ShopPulse and SearchPulse. Hub: https://rolenod.com",
+  "description": "MCP server, CLI and TypeScript client for 15 x402 API baskets (102 pay-per-call endpoints, USDC on Base): AgentIntel, ChainPulse, DevIntel, FinPulse, GeoReach, SciIntel, MediaForge, TrustPulse, CloudPulse, DataForge, HirePulse, TranscriptPulse LeadPulse, ShopPulse and SearchPulse. Hub: https://rolenod.com",
   "type": "module",
   "license": "MIT",
   "author": "Csababoss-ai",
